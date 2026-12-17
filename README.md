@@ -1,2 +1,147 @@
-# antiscam-android
-Offline-first Vietnamese Android security &amp; anti-scam app for family protection (Kotlin, Jetpack Compose).
+# Offline VN Anti-Scam — Lá chắn số cho gia đình Việt
+
+> **Ứng dụng Android bảo vệ người dùng (đặc biệt là người lớn tuổi) trước các kịch bản lừa đảo trực tuyến tại Việt Nam — kiến trúc Offline-first, không theo dõi người dùng, giải thích rủi ro rõ ràng bằng tiếng Việt.**
+
+[![Release Target](https://img.shields.io/badge/Target-v1.0%20Offline%20Core-2F5597)](#l%E1%BB%99-tr%C3%ACnh-ph%C3%A1t-h%C3%A0nh-3-m%E1%BB%91c)
+[![Platform](https://img.shields.io/badge/Android-API%2026%E2%80%9335-3DDC84?logo=android&logoColor=white)](#c%C3%B4ng-ngh%E1%BB%87--c%E1%BA%A5u-tr%C3%BAc-d%E1%BB%B1-%C3%A1n)
+[![Architecture](https://img.shields.io/badge/Architecture-Clean%20Multi--Module-5383EC)](#ki%E1%BA%BFn-tr%C3%BAc-6-module)
+[![Privacy](https://img.shields.io/badge/Privacy-Zero%20Telemetry-success)](#cam-k%E1%BA%BFt-offline-first--quy%E1%BB%81n-ri%C3%AAng-t%C6%B0)
+
+---
+
+## 1. Tầm nhìn & Bài toán thực tế
+
+Tại Việt Nam, nạn lừa đảo qua mạng nhắm vào người lớn tuổi và gia đình đang diễn biến phức tạp với các chuỗi tấn công phổ biến:
+
+- **Giả danh Công an / Viện Kiểm sát / Tòa án**: Dọa liên quan án ma túy/rửa tiền, ép gọi video và cài app **VNeID giả** để "cập nhật định danh mức 2".
+- **Giả danh Điện lực (EVN) / Thuế (eTax) / BHXH (VssID)**: Dọa cắt điện, truy thu thuế, mất quyền lợi BHYT trong vài giờ nếu không bấm link hoặc cài tệp `.apk`.
+- **Banking Trojan & Chiếm quyền điều khiển**: Dụ nạn nhân tải `.apk` từ Chrome/Zalo, xin quyền `Accessibility` + `Overlay` + `Read SMS` để đọc trộm OTP, che màn hình và tự động chuyển tiền.
+- **Lừa đảo Shipper / Trúng thưởng / Việc nhẹ lương cao**: Dùng tên miền giả mạo (typosquatting, punycode) hoặc link rút gọn để chiếm đoạt tài khoản và tiền.
+
+**Offline VN Anti-Scam** được thiết kế như một lá chắn cài trên máy bố mẹ (do người con thiết lập ban đầu), giúp phát hiện sớm dấu hiệu lừa đảo ngay cả khi mất mạng hoặc kẻ gian cô lập nạn nhân — **không đẩy tin nhắn cá nhân lên server**.
+
+---
+
+## 2. Cam kết Offline-First & Quyền riêng tư
+
+- **Bản v1.0 hoàn toàn không có quyền `INTERNET`**: Ứng dụng không thể gửi bất kỳ dữ liệu nào ra ngoài thiết bị.
+- **Không dùng `AccessibilityService`**: Loại bỏ hoàn toàn rủi ro lạm dụng quyền trợ năng gây mất an toàn hoặc bị từ chối trên Google Play.
+- **Quét thông báo trên RAM (RAM-only)**: Tin nhắn SMS/Zalo sạch được phân tích tức thì trong bộ nhớ và **không bao giờ lưu xuống ổ đĩa**. Chỉ sự kiện bị gắn cờ rủi ro mới được lưu cục bộ (có thể xóa trắng 1 chạm).
+- **Minh bạch khi mở rộng**:
+  - `v1.1`: Thêm tùy chọn tải 1 chiều bộ quy tắc mới (`rulepack.json`) có xác thực chữ ký số **Ed25519**, không gửi telemetry.
+  - `v2.0`: Tính năng liên kết gia đình (`Family Guardian`) chỉ gửi tóm tắt mức rủi ro khi có sự đồng ý rõ ràng (**Opt-in**), mặc định không lộ nguyên văn tin nhắn.
+
+---
+
+## 3. Kiến trúc 6 Module
+
+Hệ thống được tách thành các module Gradle rõ ràng để cô lập logic bảo mật thuần Kotlin (`:core-security`), tầng lưu trữ cục bộ (`:core-data`) và giao diện thân thiện với người lớn tuổi (`:app`).
+
+```mermaid
+flowchart TD
+    subgraph Sources["Nguồn đầu vào trên thiết bị"]
+        S1["Tin nhắn dán / Share Sheet"]
+        S2["Thông báo SMS / Zalo (RAM-only)"]
+        S3["Tệp .apk tải về & App mới cài"]
+    end
+
+    subgraph CoreSec[":core-security (Pure Kotlin JVM)"]
+        M1["Module 1: Scam Detection Engine\n(URL + Kịch bản VN + Tâm lý)"]
+        M2["Module 2: APK & Permission Guardian\n(Sideload + Quyền + SHA-256 Registry)"]
+        SCORE["Explainable Risk Scorer (0–100)\nTrả lời 4 câu hỏi cốt lõi"]
+    end
+
+    subgraph CoreData[":core-data (Room & DataStore)"]
+        M6["Module 6: Privacy Vault & Signed Rulepack\n(Lịch sử cục bộ, Whitelist/Blacklist, Wipe Data, Ed25519)"]
+    end
+
+    subgraph AppUI[":app (Jetpack Compose Material 3)"]
+        M3["Module 3: Alert & Rescue\n(Cảnh báo đỏ + TTS VN + One-Tap Rescue)"]
+        M5["Module 5: Scam Education (v1.1)\n(20 tình huống giả lập & Quiz)"]
+        M4["Module 4: Family Guardian (v2.0)\n(Ghép đôi QR/6 số & Cảnh báo Opt-in)"]
+    end
+
+    S1 --> M1
+    S2 --> M1
+    S3 --> M2
+    M1 --> SCORE
+    M2 --> SCORE
+    M6 -->|Rulepack & Danh sách Tin cậy/Chặn| SCORE
+    SCORE -->|Lưu sự kiện nghi ngờ| M6
+    SCORE -->|Điểm rủi ro + Giải thích| M3
+    M3 -.->|Cảnh báo Opt-in (v2.0)| M4
+    M6 -.->|Bộ tình huống| M5
+```
+
+### Tóm tắt 6 Module chức năng
+
+| Module | Tên gọi | Vai trò chính | Mốc phát hành |
+|---|---|---|---|
+| **Module 1** | Scam Detection Engine & Onboarding | Phân tích URL, kịch bản lừa đảo VN, thao túng tâm lý; quét dán/Share/thông báo RAM-only; Onboarding 4 bước + PIN 4 số | `v1.0` |
+| **Module 2** | APK & Permission Guardian | Quét tệp `.apk` trước khi cài, kiểm tra nguồn sideload, ma trận quyền Banking Trojan, đối chiếu chữ ký SHA-256 ứng dụng chính chủ VN | `v1.0` |
+| **Module 3** | Alert & Rescue | Cảnh báo toàn màn hình chữ to, giọng đọc TTS tiếng Việt, One-Tap Rescue (`ACTION_DIAL` gọi người thân), cẩm nang xử lý sự cố | `v1.0` |
+| **Module 6** | Privacy Vault & Rulepack | Lịch sử cảnh báo cục bộ, Whitelist/Blacklist, Xóa sạch dữ liệu (Wipe Data); nâng cấp cập nhật `rulepack.json` ký số Ed25519 | `v1.0` (Core) / `v1.1` (Signed Sync) |
+| **Module 5** | Scam Education | 20 tình huống giả lập chat/SMS, Quiz trắc nghiệm chữ to có đọc giọng nói, thư viện mẹo phòng tránh dễ hiểu | `v1.1` |
+| **Module 4** | Family Guardian | Ghép đôi máy bố mẹ — con cái qua QR/mã 6 số hết hạn sau 5 phút, gửi cảnh báo tối giản Opt-in, hủy liên kết 1 chạm | `v2.0` |
+
+---
+
+## 4. Lộ trình phát hành 3 mốc
+
+| Phiên bản | Phạm vi Module | Trọng tâm kỹ thuật & Bảo mật |
+|---|---|---|
+| **v1.0 (Tuần 1–10)** | Modules **1, 2, 3** & **6-Core** | Thuần offline (không quyền `INTERNET`), hardening chạy ngầm 48h trên máy OEM (Samsung/Xiaomi/Oppo), Unit Test coverage `>= 80%`, Closed Testing 14 ngày & xuất bản CH Play. |
+| **v1.1 (Tuần 11–12)** | Bổ sung **Module 5** & **Module 6 Nâng cao** | Giáo dục nhận diện lừa đảo 100% offline; cập nhật rulepack 1 chiều xác thực chữ ký số **Ed25519** (Supply-chain Integrity, Zero-telemetry). |
+| **v2.0 (Tuần 13–14)** | Bổ sung **Module 4** & **Security Audit** | Ghép đôi gia đình chuẩn Privacy-by-Design (Data Minimization, Explicit Consent) và tự kiểm toán toàn dự án theo **OWASP MASVS**. |
+
+---
+
+## 5. Công nghệ & Cấu trúc dự án
+
+- **Ngôn ngữ**: Kotlin 100%
+- **UI**: Jetpack Compose + Material 3 (tối ưu cho người lớn tuổi: chữ chính `>= 20sp`, hỗ trợ phóng to `1.5x`, tương phản WCAG AAA)
+- **Kiến trúc**: Clean Architecture + Offline-first (`:core-security`, `:core-data`, `:app`)
+- **Lưu trữ**: Room Database + Preferences DataStore (cục bộ trên thiết bị, tắt `allowBackup`)
+- **Bảo mật & Mật mã**: `PackageManager` (`InstallSourceInfo`, `SigningInfo` SHA-256), `PBKDF2`/`SHA-256` hash PIN cục bộ, `Ed25519` cho rulepack (`v1.1`)
+- **Kiểm thử & CI**: JUnit 5, MockK, GitHub Actions (`assembleDebug`, `testDebugUnitTest`, Ktlint/Detekt)
+- **SDK Target**: `minSdk = 26` (Android 8.0) | `targetSdk = 35` (Android 15)
+
+---
+
+## 6. Danh mục tài liệu dự án
+
+### Tài liệu đã hoàn thiện (Sprint 0 — Phần 0.1)
+- [PROJECT_RULES.md](PROJECT_RULES.md) — Bộ luật kỹ thuật, quy tắc bảo mật, quyền Android được phép/bị cấm, chuẩn Accessibility & quy trình Git/CI.
+- [docs/01_PRD_AND_SCOPE.md](docs/01_PRD_AND_SCOPE.md) — Đặc tả yêu cầu sản phẩm (PRD), 3 chân dung người dùng, phạm vi `v1.0 / v1.1 / v2.0` và ma trận lưu trữ dữ liệu Privacy-by-Design.
+- [docs/02_THREAT_MODEL.md](docs/02_THREAT_MODEL.md) — Mô hình đe dọa (STRIDE + Attack Tree 4 kịch bản lừa đảo VN), biên tin cậy và giới hạn kỹ thuật trung thực.
+- [docs/04_DETECTION_SPEC.md](docs/04_DETECTION_SPEC.md) — Đặc tả Detection Engine với 44 dấu hiệu có trọng số, công thức điểm rủi ro `0–100`, danh bạ ứng dụng chính chủ VN (SHA-256) và chuẩn `RiskReport`.
+
+### Tài liệu ở các giai đoạn tiếp theo (Sprint 0.2+)
+- `docs/03_ARCHITECTURE.md` — Kiến trúc Clean Architecture đa module & luồng dữ liệu chi tiết *(Planned — Sprint 0.2)*.
+- `docs/05_UX_ACCESSIBILITY_GUIDE.md` — Hướng dẫn thiết kế UI/UX cho người lớn tuổi & wireframe 6 màn hình *(Planned — Sprint 0.2)*.
+- `docs/06_TEST_PLAN_OEM.md` — Bộ test 60 mẫu & nhật ký kiểm thử 48h trên máy OEM *(Planned — Sprint 4)*.
+- `docs/07_PLAY_STORE_COMPLIANCE.md` & `PRIVACY_POLICY.md` — Tuân thủ chính sách Google Play & chính sách quyền riêng tư *(Planned — Sprint 4)*.
+- `docs/08_OWASP_MASVS_AUDIT.md` — Báo cáo kiểm toán bảo mật theo chuẩn OWASP MASVS *(Planned — Sprint 6)*.
+
+---
+
+## 7. Build & Kiểm thử (Chuẩn bị cho khung Gradle ở Sprint 0.2)
+
+> Lưu ý: Khung project Android/Gradle và workflow CI sẽ được khởi tạo ở **Phần 0.2.2**. Khi khung project sẵn sàng, các lệnh chuẩn để kiểm tra cục bộ gồm:
+
+```bash
+# Build bản debug
+./gradlew assembleDebug
+
+# Chạy toàn bộ Unit Test (đặc biệt tầng :core-security)
+./gradlew testDebugUnitTest
+```
+
+---
+
+## 8. Ảnh chụp màn hình & Demo (Placeholder)
+
+Phần này sẽ được cập nhật ở Sprint 1–4 với ảnh chụp màn hình thực tế và GIF minh họa:
+- Màn hình Home chữ to & Trạng thái an toàn
+- Quét tin nhắn VNeID/Công an giả mạo với giải thích 4 câu hỏi cốt lõi
+- Phát hiện tệp `.apk` sideload giả mạo chứng thư số & màn hình Cảnh báo đỏ toàn màn hình
