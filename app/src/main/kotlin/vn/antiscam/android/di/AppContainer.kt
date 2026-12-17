@@ -4,6 +4,7 @@ import android.content.Context
 import vn.antiscam.android.service.NotificationCooldownTracker
 import vn.antiscam.core.data.local.AntiScamDatabase
 import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
+import vn.antiscam.core.security.analyzer.PackageSecurityAuditor
 import vn.antiscam.core.security.engine.ScamDetectionEngine
 
 /**
@@ -18,5 +19,6 @@ class AppContainer(context: Context) {
         SecurityPreferencesDataStore(appContext)
     }
     val scamDetectionEngine: ScamDetectionEngine by lazy { ScamDetectionEngine() }
+    val packageSecurityAuditor: PackageSecurityAuditor by lazy { PackageSecurityAuditor() }
     val cooldownTracker: NotificationCooldownTracker by lazy { NotificationCooldownTracker() }
 }
