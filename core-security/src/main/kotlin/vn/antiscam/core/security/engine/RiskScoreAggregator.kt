@@ -12,10 +12,7 @@ import vn.antiscam.core.security.model.TriggeredSignal
  */
 class RiskScoreAggregator {
 
-    fun aggregate(
-        signals: List<TriggeredSignal>,
-        isFullyWhitelisted: Boolean = false,
-    ): RiskReport {
+    fun aggregate(signals: List<TriggeredSignal>, isFullyWhitelisted: Boolean = false): RiskReport {
         val uniqueSignals = signals.distinctBy { it.id }
         val signalIds = uniqueSignals.map { it.id }
 
@@ -63,7 +60,7 @@ class RiskScoreAggregator {
                 .take(3),
             potentialImpact = defaultImpactFor(level),
             recommendedActions = defaultActionsFor(level),
-            supportGuidance = DEFAULT_SUPPORT_GUIDANCE,
+            supportGuidance = DEFAULT_SUPPORT_GUIDANCE
         )
     }
 
@@ -72,7 +69,8 @@ class RiskScoreAggregator {
         if (signalIds.contains(SIGNAL_CERT_MISMATCH)) {
             score = maxOf(score, FLOOR_CERT_MISMATCH)
         }
-        val isSideload = signalIds.contains(SIGNAL_SIDELOAD) || signalIds.contains(SIGNAL_PREINSTALL_APK)
+        val isSideload = signalIds.contains(SIGNAL_SIDELOAD) ||
+            signalIds.contains(SIGNAL_PREINSTALL_APK)
         val hasImpersonation = signalIds.contains(SIGNAL_APP_NAME_IMPERSONATION) ||
             signalIds.contains(SIGNAL_PREINSTALL_IMPERSONATION)
         if (signalIds.contains(SIGNAL_LETHAL_TROJAN_COMBO) || (hasImpersonation && isSideload)) {
@@ -97,30 +95,34 @@ class RiskScoreAggregator {
         triggeredSignalIds = signalIds,
         reasons = listOf("Không phát hiện dấu hiệu giả mạo hoặc lừa đảo quen thuộc."),
         potentialImpact = "Chưa ghi nhận nguy cơ rõ ràng từ nội dung này.",
-        recommendedActions = listOf("Vẫn luôn kiểm tra kỹ trước khi chuyển tiền hoặc cung cấp mã OTP."),
-        supportGuidance = "Nếu vẫn thấy băn khoăn, hãy gọi người thân hỏi lại cho chắc chắn.",
+        recommendedActions = listOf(
+            "Vẫn luôn kiểm tra kỹ trước khi chuyển tiền hoặc cung cấp mã OTP."
+        ),
+        supportGuidance = "Nếu vẫn thấy băn khoăn, hãy gọi người thân hỏi lại cho chắc chắn."
     )
 
     private fun defaultImpactFor(level: RiskLevel): String = when (level) {
         RiskLevel.SAFE -> "Chưa ghi nhận nguy cơ rõ ràng."
         RiskLevel.CAUTION -> "Có dấu hiệu bất thường, cần xác minh lại trước khi làm theo."
-        RiskLevel.HIGH -> "Nguy cơ cao mất tài khoản, lộ thông tin cá nhân hoặc bị lừa chuyển tiền."
-        RiskLevel.CRITICAL -> "Nguy cơ rất cao bị chiếm quyền điện thoại, đọc trộm OTP hoặc mất tiền ngân hàng."
+        RiskLevel.HIGH ->
+            "Nguy cơ cao mất tài khoản, lộ thông tin cá nhân hoặc bị lừa chuyển tiền."
+        RiskLevel.CRITICAL ->
+            "Nguy cơ rất cao bị chiếm quyền điện thoại, đọc trộm OTP hoặc mất tiền ngân hàng."
     }
 
     private fun defaultActionsFor(level: RiskLevel): List<String> = when (level) {
         RiskLevel.SAFE -> listOf("Tiếp tục cảnh giác, không chia sẻ mã OTP cho bất kỳ ai.")
         RiskLevel.CAUTION -> listOf(
             "Không vội làm theo hướng dẫn trong tin nhắn.",
-            "Kiểm chứng lại qua số tổng đài chính thức hoặc hỏi người thân.",
+            "Kiểm chứng lại qua số tổng đài chính thức hoặc hỏi người thân."
         )
         RiskLevel.HIGH -> listOf(
             "Không bấm vào đường link và không chuyển tiền.",
-            "Chặn hoặc xóa tin nhắn nếu không rõ nguồn gốc.",
+            "Chặn hoặc xóa tin nhắn nếu không rõ nguồn gốc."
         )
         RiskLevel.CRITICAL -> listOf(
             "Dừng ngay mọi thao tác, KHÔNG bấm link và KHÔNG cài tệp lạ.",
-            "Nếu đã lỡ cài ứng dụng lạ, hãy tắt mạng và gỡ bỏ ngay.",
+            "Nếu đã lỡ cài ứng dụng lạ, hãy tắt mạng và gỡ bỏ ngay."
         )
     }
 
@@ -143,7 +145,7 @@ class RiskScoreAggregator {
             SignalCategory.PSYCHOLOGY to 45,
             SignalCategory.SCENARIO to 35,
             SignalCategory.APK to 65,
-            SignalCategory.IMPERSONATION to 70,
+            SignalCategory.IMPERSONATION to 70
         )
 
         private const val DEFAULT_SUPPORT_GUIDANCE =

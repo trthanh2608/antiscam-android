@@ -112,6 +112,7 @@ flowchart TD
 
 ### Tài liệu đã hoàn thiện (Sprint 0 — Phần 0.1 & 0.2)
 - [PROJECT_RULES.md](PROJECT_RULES.md) — Bộ luật kỹ thuật, quy tắc bảo mật, quyền Android được phép/bị cấm, chuẩn Accessibility & quy trình Git/CI.
+- [SECURITY.md](SECURITY.md) — Chính sách báo cáo lỗ hổng bảo mật, cam kết kiến trúc và giới hạn kỹ thuật trung thực.
 - [docs/01_PRD_AND_SCOPE.md](docs/01_PRD_AND_SCOPE.md) — Đặc tả yêu cầu sản phẩm (PRD), 3 chân dung người dùng, phạm vi `v1.0 / v1.1 / v2.0` và ma trận lưu trữ dữ liệu Privacy-by-Design.
 - [docs/02_THREAT_MODEL.md](docs/02_THREAT_MODEL.md) — Mô hình đe dọa (STRIDE + Attack Tree 4 kịch bản lừa đảo VN), biên tin cậy và giới hạn kỹ thuật trung thực.
 - [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) — Kiến trúc Clean Architecture đa module (`:core-security`, `:core-data`, `:app`), luồng dữ liệu & ADR.

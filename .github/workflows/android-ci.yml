@@ -40,6 +40,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Run Ktlint code style check
+        run: ./gradlew ktlintCheck --stacktrace
+
       - name: Run unit tests (:core-security JUnit 5 & Android unit tests)
         run: ./gradlew :core-security:test testDebugUnitTest --stacktrace
 

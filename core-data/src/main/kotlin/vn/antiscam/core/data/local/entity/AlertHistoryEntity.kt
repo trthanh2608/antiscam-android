@@ -15,5 +15,5 @@ data class AlertHistoryEntity(
     val riskLevel: String,
     val summaryReason: String,
     val triggeredSignalIdsCsv: String,
-    val createdAtEpochMs: Long,
+    val createdAtEpochMs: Long
 )

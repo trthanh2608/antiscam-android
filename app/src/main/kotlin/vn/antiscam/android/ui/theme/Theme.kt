@@ -19,7 +19,7 @@ private val AntiScamLightColors = lightColorScheme(
     surface = Color.White,
     onSurface = HighContrastText,
     error = CriticalRed,
-    onError = Color.White,
+    onError = Color.White
 )
 
 @Composable
@@ -27,6 +27,6 @@ fun AntiScamTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = AntiScamLightColors,
         typography = ElderlyTypography,
-        content = content,
+        content = content
     )
 }

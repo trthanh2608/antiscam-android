@@ -8,7 +8,7 @@ import vn.antiscam.core.data.local.entity.AlertHistoryEntity
 @Database(
     entities = [AlertHistoryEntity::class],
     version = 1,
-    exportSchema = false,
+    exportSchema = false
 )
 abstract class AntiScamDatabase : RoomDatabase() {
     abstract fun alertHistoryDao(): AlertHistoryDao

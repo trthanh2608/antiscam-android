@@ -11,14 +11,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val Context.securityDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "antiscam_security_prefs",
+    name = "antiscam_security_prefs"
 )
 
 data class SecuritySettings(
     val isOnboardingCompleted: Boolean = false,
     val emergencyPhoneNumber: String = "",
     val pinHash: String = "",
-    val pinSalt: String = "",
+    val pinSalt: String = ""
 )
 
 class SecurityPreferencesDataStore(private val context: Context) {
@@ -28,14 +28,14 @@ class SecurityPreferencesDataStore(private val context: Context) {
             isOnboardingCompleted = prefs[KEY_ONBOARDING_COMPLETED] ?: false,
             emergencyPhoneNumber = prefs[KEY_EMERGENCY_PHONE] ?: "",
             pinHash = prefs[KEY_PIN_HASH] ?: "",
-            pinSalt = prefs[KEY_PIN_SALT] ?: "",
+            pinSalt = prefs[KEY_PIN_SALT] ?: ""
         )
     }
 
     suspend fun saveOnboardingConfig(
         emergencyPhoneNumber: String,
         pinHash: String,
-        pinSalt: String,
+        pinSalt: String
     ) {
         context.securityDataStore.edit { prefs ->
             prefs[KEY_ONBOARDING_COMPLETED] = true

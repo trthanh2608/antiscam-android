@@ -25,7 +25,7 @@ class RiskScoreAggregatorTest {
         val signals = listOf(
             TriggeredSignal("URL-01", SignalCategory.URL, 35, "Link giả mạo"),
             TriggeredSignal("URL-02", SignalCategory.URL, 40, "Giả mạo .gov.vn"),
-            TriggeredSignal("URL-03", SignalCategory.URL, 30, "Ký tự đánh lừa"),
+            TriggeredSignal("URL-03", SignalCategory.URL, 30, "Ký tự đánh lừa")
         )
 
         val report = aggregator.aggregate(signals)
@@ -39,7 +39,7 @@ class RiskScoreAggregatorTest {
         val signals = listOf(
             TriggeredSignal("URL-02", SignalCategory.URL, 40, "Link giả mạo tên miền nhà nước"),
             TriggeredSignal("PSY-02", SignalCategory.PSYCHOLOGY, 25, "Lời lẽ đe dọa pháp lý"),
-            TriggeredSignal("SCN-02", SignalCategory.SCENARIO, 25, "Kịch bản giả danh VNeID"),
+            TriggeredSignal("SCN-02", SignalCategory.SCENARIO, 25, "Kịch bản giả danh VNeID")
         )
 
         val report = aggregator.aggregate(signals)
@@ -53,7 +53,12 @@ class RiskScoreAggregatorTest {
     @Test
     fun `certificate mismatch hard override enforces score at least 90`() {
         val signals = listOf(
-            TriggeredSignal("IMP-02", SignalCategory.IMPERSONATION, 60, "Sai chữ ký ứng dụng chính chủ"),
+            TriggeredSignal(
+                "IMP-02",
+                SignalCategory.IMPERSONATION,
+                60,
+                "Sai chữ ký ứng dụng chính chủ"
+            )
         )
 
         val report = aggregator.aggregate(signals)
@@ -65,14 +70,14 @@ class RiskScoreAggregatorTest {
     @Test
     fun `whitelisted item overrides benign signals to SAFE unless IMP-02 is present`() {
         val benignUrlSignal = listOf(
-            TriggeredSignal("URL-07", SignalCategory.URL, 15, "Link rút gọn"),
+            TriggeredSignal("URL-07", SignalCategory.URL, 15, "Link rút gọn")
         )
         val safeReport = aggregator.aggregate(benignUrlSignal, isFullyWhitelisted = true)
         assertEquals(0, safeReport.score)
         assertEquals(RiskLevel.SAFE, safeReport.level)
 
         val certMismatchSignal = listOf(
-            TriggeredSignal("IMP-02", SignalCategory.IMPERSONATION, 60, "Sai chữ ký"),
+            TriggeredSignal("IMP-02", SignalCategory.IMPERSONATION, 60, "Sai chữ ký")
         )
         val criticalReport = aggregator.aggregate(certMismatchSignal, isFullyWhitelisted = true)
         assertEquals(90, criticalReport.score)

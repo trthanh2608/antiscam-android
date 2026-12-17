@@ -7,7 +7,7 @@ enum class RiskLevel {
     SAFE,
     CAUTION,
     HIGH,
-    CRITICAL,
+    CRITICAL
 }
 
 /**
@@ -18,7 +18,7 @@ enum class SignalCategory {
     PSYCHOLOGY,
     SCENARIO,
     APK,
-    IMPERSONATION,
+    IMPERSONATION
 }
 
 /**
@@ -28,7 +28,7 @@ data class TriggeredSignal(
     val id: String,
     val category: SignalCategory,
     val weight: Int,
-    val reasonVi: String,
+    val reasonVi: String
 )
 
 /**
@@ -41,5 +41,5 @@ data class RiskReport(
     val reasons: List<String>,
     val potentialImpact: String,
     val recommendedActions: List<String>,
-    val supportGuidance: String,
+    val supportGuidance: String
 )

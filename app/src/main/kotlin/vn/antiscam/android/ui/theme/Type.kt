@@ -13,31 +13,31 @@ val ElderlyTypography = Typography(
     displaySmall = TextStyle(
         fontSize = 28.sp,
         lineHeight = 36.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Bold
     ),
     titleLarge = TextStyle(
         fontSize = 26.sp,
         lineHeight = 34.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Bold
     ),
     titleMedium = TextStyle(
         fontSize = 22.sp,
         lineHeight = 30.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.SemiBold
     ),
     bodyLarge = TextStyle(
         fontSize = 20.sp,
         lineHeight = 28.sp,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.Normal
     ),
     labelLarge = TextStyle(
         fontSize = 20.sp,
         lineHeight = 24.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.SemiBold
     ),
     bodyMedium = TextStyle(
         fontSize = 18.sp,
         lineHeight = 24.sp,
-        fontWeight = FontWeight.Normal,
-    ),
+        fontWeight = FontWeight.Normal
+    )
 )

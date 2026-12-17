@@ -45,29 +45,30 @@ fun HomePlaceholderScreen() {
                 .padding(innerPadding)
                 .padding(20.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
                 text = "Lá Chắn Gia Đình",
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleLarge
             )
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = SafeSurface,
-                    contentColor = SafeOnSurface,
-                ),
+                    contentColor = SafeOnSurface
+                )
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = "ĐIỆN THOẠI ĐANG ĐƯỢC BẢO VỆ",
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Chế độ 100% không cần mạng. Tin nhắn sạch không bao giờ bị lưu lại.",
-                        style = MaterialTheme.typography.bodyLarge,
+                        text = "Chế độ 100% không cần mạng. " +
+                            "Tin nhắn sạch không bao giờ bị lưu lại.",
+                        style = MaterialTheme.typography.bodyLarge
                     )
                 }
             }
@@ -76,11 +77,11 @@ fun HomePlaceholderScreen() {
                 onClick = {},
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(60.dp),
+                    .height(60.dp)
             ) {
                 Text(
                     text = "KIỂM TRA TIN NHẮN / ĐƯỜNG LINK",
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }

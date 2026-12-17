@@ -19,7 +19,7 @@ object PinHasher {
 
     data class SaltedHash(
         val hashBase64: String,
-        val saltBase64: String,
+        val saltBase64: String
     )
 
     fun hashPin(pin: String): SaltedHash {
@@ -30,14 +30,18 @@ object PinHasher {
         val derived = deriveKey(pin, salt)
         return SaltedHash(
             hashBase64 = Base64.getEncoder().encodeToString(derived),
-            saltBase64 = Base64.getEncoder().encodeToString(salt),
+            saltBase64 = Base64.getEncoder().encodeToString(salt)
         )
     }
 
     fun verifyPin(pin: String, expectedHashBase64: String, saltBase64: String): Boolean {
         if (pin.length != 4 || !pin.all { it.isDigit() }) return false
-        val salt = runCatching { Base64.getDecoder().decode(saltBase64) }.getOrNull() ?: return false
-        val expectedHash = runCatching { Base64.getDecoder().decode(expectedHashBase64) }.getOrNull() ?: return false
+        val salt = runCatching {
+            Base64.getDecoder().decode(saltBase64)
+        }.getOrNull() ?: return false
+        val expectedHash = runCatching {
+            Base64.getDecoder().decode(expectedHashBase64)
+        }.getOrNull() ?: return false
         val actualHash = deriveKey(pin, salt)
         return MessageDigest.isEqual(actualHash, expectedHash)
     }
