@@ -110,31 +110,29 @@ flowchart TD
 
 ## 6. Danh mục tài liệu dự án
 
-### Tài liệu đã hoàn thiện (Sprint 0 — Phần 0.1)
+### Tài liệu đã hoàn thiện (Sprint 0 — Phần 0.1 & 0.2)
 - [PROJECT_RULES.md](PROJECT_RULES.md) — Bộ luật kỹ thuật, quy tắc bảo mật, quyền Android được phép/bị cấm, chuẩn Accessibility & quy trình Git/CI.
 - [docs/01_PRD_AND_SCOPE.md](docs/01_PRD_AND_SCOPE.md) — Đặc tả yêu cầu sản phẩm (PRD), 3 chân dung người dùng, phạm vi `v1.0 / v1.1 / v2.0` và ma trận lưu trữ dữ liệu Privacy-by-Design.
 - [docs/02_THREAT_MODEL.md](docs/02_THREAT_MODEL.md) — Mô hình đe dọa (STRIDE + Attack Tree 4 kịch bản lừa đảo VN), biên tin cậy và giới hạn kỹ thuật trung thực.
+- [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) — Kiến trúc Clean Architecture đa module (`:core-security`, `:core-data`, `:app`), luồng dữ liệu & ADR.
 - [docs/04_DETECTION_SPEC.md](docs/04_DETECTION_SPEC.md) — Đặc tả Detection Engine với 44 dấu hiệu có trọng số, công thức điểm rủi ro `0–100`, danh bạ ứng dụng chính chủ VN (SHA-256) và chuẩn `RiskReport`.
+- [docs/05_UX_ACCESSIBILITY_GUIDE.md](docs/05_UX_ACCESSIBILITY_GUIDE.md) — Hướng dẫn thiết kế UI/UX cho người lớn tuổi (`>= 20sp`, WCAG AAA) & wireframe 6 màn hình cốt lõi.
 
-### Tài liệu ở các giai đoạn tiếp theo (Sprint 0.2+)
-- `docs/03_ARCHITECTURE.md` — Kiến trúc Clean Architecture đa module & luồng dữ liệu chi tiết *(Planned — Sprint 0.2)*.
-- `docs/05_UX_ACCESSIBILITY_GUIDE.md` — Hướng dẫn thiết kế UI/UX cho người lớn tuổi & wireframe 6 màn hình *(Planned — Sprint 0.2)*.
+### Tài liệu ở các giai đoạn tiếp theo (Sprint 4+)
 - `docs/06_TEST_PLAN_OEM.md` — Bộ test 60 mẫu & nhật ký kiểm thử 48h trên máy OEM *(Planned — Sprint 4)*.
 - `docs/07_PLAY_STORE_COMPLIANCE.md` & `PRIVACY_POLICY.md` — Tuân thủ chính sách Google Play & chính sách quyền riêng tư *(Planned — Sprint 4)*.
 - `docs/08_OWASP_MASVS_AUDIT.md` — Báo cáo kiểm toán bảo mật theo chuẩn OWASP MASVS *(Planned — Sprint 6)*.
 
 ---
 
-## 7. Build & Kiểm thử (Chuẩn bị cho khung Gradle ở Sprint 0.2)
-
-> Lưu ý: Khung project Android/Gradle và workflow CI sẽ được khởi tạo ở **Phần 0.2.2**. Khi khung project sẵn sàng, các lệnh chuẩn để kiểm tra cục bộ gồm:
+## 7. Build & Kiểm thử
 
 ```bash
 # Build bản debug
 ./gradlew assembleDebug
 
 # Chạy toàn bộ Unit Test (đặc biệt tầng :core-security)
-./gradlew testDebugUnitTest
+./gradlew :core-security:test testDebugUnitTest
 ```
 
 ---
