@@ -1,0 +1,22 @@
+package vn.antiscam.android.di
+
+import android.content.Context
+import vn.antiscam.android.service.NotificationCooldownTracker
+import vn.antiscam.core.data.local.AntiScamDatabase
+import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
+import vn.antiscam.core.security.engine.ScamDetectionEngine
+
+/**
+ * Lightweight manual dependency container keeping all dependencies explicit and offline.
+ */
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+
+    val database: AntiScamDatabase by lazy { AntiScamDatabase.create(appContext) }
+    val alertHistoryDao by lazy { database.alertHistoryDao() }
+    val preferencesDataStore: SecurityPreferencesDataStore by lazy {
+        SecurityPreferencesDataStore(appContext)
+    }
+    val scamDetectionEngine: ScamDetectionEngine by lazy { ScamDetectionEngine() }
+    val cooldownTracker: NotificationCooldownTracker by lazy { NotificationCooldownTracker() }
+}

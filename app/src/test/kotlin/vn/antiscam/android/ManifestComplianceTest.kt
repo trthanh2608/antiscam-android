@@ -8,7 +8,7 @@ import org.junit.Test
 class ManifestComplianceTest {
 
     @Test
-    fun `v1 manifest must not declare INTERNET or BIND_ACCESSIBILITY_SERVICE`() {
+    fun `v1 manifest must not declare forbidden permissions and must configure module1 entries`() {
         val manifestFile = listOf(
             File("src/main/AndroidManifest.xml"),
             File("app/src/main/AndroidManifest.xml")
@@ -29,9 +29,32 @@ class ManifestComplianceTest {
             "v1.0 MUST NOT declare CALL_PHONE",
             content.contains("android.permission.CALL_PHONE")
         )
+        assertFalse(
+            "v1.0 MUST NOT declare READ_SMS",
+            content.contains("android.permission.READ_SMS")
+        )
         assertTrue(
             "Manifest must disable allowBackup",
             content.contains("""android:allowBackup="false"""")
+        )
+        assertTrue(
+            "Manifest must declare Share Sheet ACTION_SEND filter",
+            content.contains("android.intent.action.SEND")
+        )
+        assertTrue(
+            "Manifest must declare ScamNotificationListener service",
+            content.contains("ScamNotificationListener")
+        )
+        assertTrue(
+            "ScamNotificationListener must be protected by BIND_NOTIFICATION_LISTENER_SERVICE",
+            content.contains("android.permission.BIND_NOTIFICATION_LISTENER_SERVICE")
+        )
+        val listenerRegex = Regex(
+            """android:name="\.service\.ScamNotificationListener"[\s\S]*?android:exported="true""""
+        )
+        assertTrue(
+            "ScamNotificationListener must have android:exported=\"true\" for system binding",
+            listenerRegex.containsMatchIn(content)
         )
     }
 }
