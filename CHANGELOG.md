@@ -12,6 +12,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ---
 
+## [1.1.0] — Sprint 5 (`5.1.1`, `5.1.2`, `5.2.1`, `5.2.2`)
+
+### Added
+- **Module 5 — Scam Education (100% offline)**:
+  - `app/src/main/assets/scam_education_scenarios.json`: 20 Vietnamese scenarios (`EDU-01..EDU-20`: 14 scams + 6 legitimate) across SMS/Zalo and 6 categories.
+  - Pure-Kotlin zero-dependency `SimpleJsonParser`, `ScamScenarioParser`, `ScamEducationRepository`, `QuizSpeechBuilder`, and `ScamQuizScreen` with inline suspicious-phrase highlighting, Vietnamese TTS playback, and DataStore progress persistence.
+  - `SafetyGuideRepository` (9 plain-Vietnamese cards, exactly 3 bullets per card, zero IT jargon) and `SafetyGuideScreen` with category filter chips and TTS.
+- **Module 6 Advanced — Ed25519 Signed Rulepack Sync (Opt-in, Zero Telemetry)**:
+  - `:core-security`: `Ed25519RulepackVerifier` (`net.i2p.crypto:eddsa:0.3.0`), `RulepackJsonParser`, `RulepackModels`, and `ScamDetectionEngine` dynamic rulepack overlay.
+  - `tools/sign_rulepack.py` offline RFC 8032 Ed25519 CLI (`keygen` / `sign` / `verify`) and bundled `app/src/main/assets/rulepack_default.json`.
+  - `:app`: HTTPS-only `HttpsRulepackFetcher`, fail-closed `RulepackSyncManager` (rejects unpinned keys, tampered payloads, downgrades, and non-HTTPS URLs; falls back cleanly when offline), `RulepackSyncWorker` (WorkManager 24h periodic opt-in sync, default OFF), and Settings UI controls.
+- **Verified `v1.1.0` Metrics**:
+  - **112 / 112** unit tests passing (`:core-security`: **83**, `:core-data`: **4**, `:app`: **25**).
+  - JaCoCo (`:core-security`): **97.09% LINE** (`1702/1753`), **92.94% INSTRUCTION**, **78.35% BRANCH**.
+  - R8 Release `.aab`: **3.58 MB** (`3,753,206` bytes, gate `< 15 MB`); unsigned `.apk`: **1.50 MB**.
+
+### Changed / Security
+- Added `android.permission.INTERNET` in `v1.1.0` **solely** for opt-in one-way HTTPS GET downloads of Ed25519-signed static rulepacks (zero telemetry, default OFF).
+- `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, and `READ_SMS` remain strictly forbidden and absent (enforced by `ManifestComplianceTest` and CI).
+- Updated [PRIVACY_POLICY.md](PRIVACY_POLICY.md), `app/proguard-rules.pro` (`net.i2p.crypto.eddsa` keep + `-dontwarn sun.security.x509.X509Key`), and `.github/workflows/android-ci.yml`.
+- Bumped `versionCode = 2`, `versionName = "1.1.0"`.
+
+---
+
 ## [1.0.0-rc1] — Sprint 4 (`4.1.1`, `4.1.2`, `4.2.1`, `4.2.2` repo kit)
 
 ### Added

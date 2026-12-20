@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import vn.antiscam.android.alert.FullScreenAlertPayload
+import vn.antiscam.android.rulepack.RulepackSyncManager
 import vn.antiscam.android.service.ProtectionForegroundService
 import vn.antiscam.android.ui.alert.FullScreenAlertActivity
 import vn.antiscam.android.ui.education.SafetyGuideScreen
@@ -229,6 +230,8 @@ private fun AntiScamAppRoot(
             SettingsScreen(
                 settings = settings,
                 alertHistoryDao = container.alertHistoryDao,
+                preferencesDataStore = container.preferencesDataStore,
+                rulepackSyncManager = container.rulepackSyncManager,
                 onOpenAlertHistory = { navController.navigate(AppRoutes.ALERT_HISTORY) },
                 onOpenTrustRules = { navController.navigate(AppRoutes.TRUST_RULES) },
                 onOpenPrivacyCenter = { navController.navigate(AppRoutes.PRIVACY_CENTER) },
@@ -260,6 +263,8 @@ private fun AntiScamAppRoot(
                 settings = settings,
                 repository = container.privacyVaultRepository,
                 onDataWiped = {
+                    RulepackSyncManager.cancelPeriodicSync(app)
+                    container.rulepackSyncManager.clearDownloadedRulepack()
                     navController.navigate(AppRoutes.ONBOARDING) {
                         popUpTo(0) { inclusive = true }
                     }

@@ -2,11 +2,11 @@
 
 - **Tên ứng dụng / App Name**: Offline VN Anti-Scam — Lá chắn số cho gia đình Việt
 - **Mã gói / Package Name**: `vn.antiscam.android`
-- **Phiên bản áp dụng / Applies to**: `v1.0` (`1.0.0-rc1`)
+- **Phiên bản áp dụng / Applies to**: `v1.1.0` (`versionCode = 2`) — *(bản `v1.0` hoàn toàn không có quyền `INTERNET`)*
 - **Ngày hiệu lực / Effective Date**: `20/12/2026` (`2026-12-20`)
 - **Liên hệ nhà phát triển / Developer Contact**: https://github.com/trthanh2608/antiscam-android/issues
 
-> **Tóm tắt 1 câu / One-line Summary**: Bản `v1.0` hoạt động **100% offline** trên thiết bị, **không yêu cầu quyền `INTERNET`**, **không thu thập, không lưu trữ đám mây và không chia sẻ bất kỳ dữ liệu cá nhân nào** với máy chủ bên ngoài.
+> **Tóm tắt 1 câu / One-line Summary**: Bản `v1.1.0` vẫn xử lý tin nhắn, thông báo và ứng dụng **100% cục bộ trên thiết bị**; quyền `INTERNET` (tùy chọn, **mặc định TẮT**) chỉ dùng để tải **một chiều** tệp quy tắc tĩnh đã ký số **Ed25519**, **tuyệt đối không gửi bất kỳ dữ liệu cá nhân hay telemetry nào**.
 
 ---
 
@@ -38,8 +38,9 @@ Bản `v1.0` chỉ xin các quyền thiết yếu cho tính năng bảo vệ:
 - **`USE_FULL_SCREEN_INTENT`**: Bật màn hình cảnh báo đỏ chữ to kèm giọng đọc tiếng Việt (TTS) khi phát hiện mối đe dọa mức `CRITICAL`.
 - **`BIND_NOTIFICATION_LISTENER_SERVICE`** *(tùy chọn, người dùng tự bật)*: Đọc nội dung thông báo SMS/Zalo trên RAM để cảnh báo tin nhắn lừa đảo mà không cần xin quyền `READ_SMS`.
 
-**Các quyền bị nghiêm cấm và KHÔNG tồn tại trong `v1.0`**:
-- `android.permission.INTERNET` *(Không kết nối mạng)*
+- **`INTERNET` *(mới từ `v1.1.0` — Opt-in, mặc định TẮT)***: Chỉ dùng để tải **một chiều** (HTTP GET thuần HTTPS) tệp danh sách tên miền/quy tắc tĩnh `rulepack.json` kèm chữ ký số **Ed25519** khi người dùng chủ động bật trong Cài đặt. Không gửi ID thiết bị, cookie, lịch sử quét hay bất kỳ dữ liệu cá nhân nào.
+
+**Các quyền bị nghiêm cấm và KHÔNG tồn tại trong `v1.1.0`**:
 - `android.permission.BIND_ACCESSIBILITY_SERVICE` *(Không dùng quyền Trợ năng)*
 - `android.permission.CALL_PHONE` *(Chỉ dùng `ACTION_DIAL` mở trình quay số để người dùng tự bấm gọi)*
 - `android.permission.READ_SMS` *(Không đọc trực tiếp hộp thư SMS)*
@@ -86,8 +87,9 @@ All detection and risk scoring execute strictly on your device:
 - **`USE_FULL_SCREEN_INTENT`**: Launches a high-visibility red alert screen with Vietnamese Text-to-Speech (TTS) for `CRITICAL` threats.
 - **`BIND_NOTIFICATION_LISTENER_SERVICE`** *(optional, user-enabled)*: Scans incoming chat/SMS notifications strictly in RAM without requesting `READ_SMS`.
 
-**Strictly Forbidden & Absent in `v1.0`**:
-- `android.permission.INTERNET` *(Zero network access)*
+- **`INTERNET` *(added in `v1.1.0` — Opt-in, OFF by default)***: Used exclusively for **one-way HTTPS GET** downloads of static **Ed25519-signed** `rulepack.json` files when manually enabled in Settings. Sends zero device identifiers, cookies, scan history, or personal data.
+
+**Strictly Forbidden & Absent in `v1.1.0`**:
 - `android.permission.BIND_ACCESSIBILITY_SERVICE` *(No Accessibility Service)*
 - `android.permission.CALL_PHONE` *(Uses `ACTION_DIAL` only so users confirm calls manually)*
 - `android.permission.READ_SMS` *(No direct SMS inbox reading)*

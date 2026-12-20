@@ -14,21 +14,30 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import vn.antiscam.android.rulepack.RulepackSyncManager
+import vn.antiscam.android.rulepack.RulepackSyncOutcome
 import vn.antiscam.android.util.PermissionChecker
 import vn.antiscam.core.data.local.dao.AlertHistoryDao
+import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
 import vn.antiscam.core.data.preferences.SecuritySettings
 
 @Composable
 fun SettingsScreen(
     settings: SecuritySettings,
     alertHistoryDao: AlertHistoryDao,
+    preferencesDataStore: SecurityPreferencesDataStore,
+    rulepackSyncManager: RulepackSyncManager,
     onOpenAlertHistory: () -> Unit,
     onOpenTrustRules: () -> Unit,
     onOpenPrivacyCenter: () -> Unit,
@@ -36,6 +45,7 @@ fun SettingsScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val alerts by alertHistoryDao.observeAll().collectAsState(initial = emptyList())
     val listenerEnabled = PermissionChecker.isNotificationListenerEnabled(context)
 
@@ -83,6 +93,73 @@ fun SettingsScreen(
                         text = "Số cảnh báo đã ghi nhận cục bộ: ${alerts.size}",
                         style = MaterialTheme.typography.bodyLarge
                     )
+                }
+            }
+
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Cập nhật quy tắc ký số Ed25519",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Switch(
+                            checked = settings.rulepackAutoSyncEnabled,
+                            onCheckedChange = { enabled ->
+                                scope.launch {
+                                    preferencesDataStore.setRulepackAutoSyncEnabled(enabled)
+                                    if (enabled) {
+                                        RulepackSyncManager.schedulePeriodicSync(context)
+                                    } else {
+                                        RulepackSyncManager.cancelPeriodicSync(context)
+                                    }
+                                }
+                            }
+                        )
+                    }
+                    Text(
+                        text = "Tùy chọn tải 1 chiều danh sách tên miền mới (không gửi dữ liệu " +
+                            "cá nhân). Phiên bản hiện tại: v${settings.rulepackVersion}.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = settings.rulepackLastSyncStatus,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                val outcome = rulepackSyncManager.syncFromUrls()
+                                val status = when (outcome) {
+                                    is RulepackSyncOutcome.Updated ->
+                                        "Đã cập nhật v${outcome.version} (đã xác thực Ed25519)."
+                                    is RulepackSyncOutcome.UpToDate ->
+                                        "Bộ quy tắc đã mới nhất (v${outcome.version})."
+                                    is RulepackSyncOutcome.Rejected ->
+                                        "Từ chối: ${outcome.reason}"
+                                    is RulepackSyncOutcome.OfflineFallback -> outcome.reason
+                                }
+                                val version = rulepackSyncManager.getActiveRulepack().version
+                                preferencesDataStore.updateRulepackSyncMeta(version, status)
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Text(
+                            text = "KIỂM TRA CẬP NHẬT NGAY",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
                 }
             }
 

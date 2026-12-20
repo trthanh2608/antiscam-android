@@ -3,6 +3,7 @@ package vn.antiscam.android.di
 import android.content.Context
 import vn.antiscam.android.education.ScamEducationRepository
 import vn.antiscam.android.guardian.ApkScanDebouncer
+import vn.antiscam.android.rulepack.RulepackSyncManager
 import vn.antiscam.android.service.NotificationCooldownTracker
 import vn.antiscam.core.data.local.AntiScamDatabase
 import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
@@ -31,7 +32,12 @@ class AppContainer(context: Context) {
             preferencesDataStore = preferencesDataStore
         )
     }
-    val scamDetectionEngine: ScamDetectionEngine by lazy { ScamDetectionEngine() }
+    val rulepackSyncManager: RulepackSyncManager by lazy {
+        RulepackSyncManager.create(appContext)
+    }
+    val scamDetectionEngine: ScamDetectionEngine by lazy {
+        ScamDetectionEngine(rulepackProvider = { rulepackSyncManager.getActiveRulepack() })
+    }
     val packageSecurityAuditor: PackageSecurityAuditor by lazy { PackageSecurityAuditor() }
     val scamEducationRepository: ScamEducationRepository by lazy {
         ScamEducationRepository(appContext)

@@ -8,7 +8,7 @@ import org.junit.Test
 class ManifestComplianceTest {
 
     @Test
-    fun `v1 manifest must not declare forbidden permissions and must configure modules 1 and 2`() {
+    fun `v1_1 manifest forbids high-risk permissions and configures modules 1, 2, and 6`() {
         val manifestFile = listOf(
             File("src/main/AndroidManifest.xml"),
             File("app/src/main/AndroidManifest.xml")
@@ -17,20 +17,20 @@ class ManifestComplianceTest {
 
         val content = manifestFile.readText()
 
-        assertFalse(
-            "v1.0 MUST NOT declare android.permission.INTERNET",
+        assertTrue(
+            "v1.1 declares INTERNET exclusively for opt-in one-way signed rulepack sync",
             content.contains("android.permission.INTERNET")
         )
         assertFalse(
-            "v1.0 MUST NOT declare BIND_ACCESSIBILITY_SERVICE",
+            "MUST NOT declare BIND_ACCESSIBILITY_SERVICE",
             content.contains("BIND_ACCESSIBILITY_SERVICE")
         )
         assertFalse(
-            "v1.0 MUST NOT declare CALL_PHONE",
+            "MUST NOT declare CALL_PHONE",
             content.contains("android.permission.CALL_PHONE")
         )
         assertFalse(
-            "v1.0 MUST NOT declare READ_SMS",
+            "MUST NOT declare READ_SMS",
             content.contains("android.permission.READ_SMS")
         )
         assertTrue(

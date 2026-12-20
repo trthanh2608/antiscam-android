@@ -122,7 +122,8 @@ fun PrivacyCenterScreen(
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        text = "• Gửi ra Internet: KHÔNG (bản v1.0 không có quyền mạng).",
+                        text = "• Gửi dữ liệu cá nhân ra Internet: KHÔNG (v1.1 chỉ tải 1 chiều " +
+                            "bộ quy tắc ký số Ed25519 khi bạn tự bật).",
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }

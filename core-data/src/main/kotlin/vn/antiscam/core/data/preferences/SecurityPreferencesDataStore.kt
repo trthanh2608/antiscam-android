@@ -23,7 +23,10 @@ data class SecuritySettings(
     val pinSalt: String = "",
     val quizCompletedIds: Set<String> = emptySet(),
     val quizCorrectIds: Set<String> = emptySet(),
-    val quizBestScore: Int = 0
+    val quizBestScore: Int = 0,
+    val rulepackAutoSyncEnabled: Boolean = false,
+    val rulepackVersion: Int = 1,
+    val rulepackLastSyncStatus: String = "Đang dùng bộ quy tắc gốc (v1)"
 )
 
 class SecurityPreferencesDataStore(private val context: Context) {
@@ -36,7 +39,11 @@ class SecurityPreferencesDataStore(private val context: Context) {
             pinSalt = prefs[KEY_PIN_SALT] ?: "",
             quizCompletedIds = prefs[KEY_QUIZ_COMPLETED_IDS] ?: emptySet(),
             quizCorrectIds = prefs[KEY_QUIZ_CORRECT_IDS] ?: emptySet(),
-            quizBestScore = prefs[KEY_QUIZ_BEST_SCORE] ?: 0
+            quizBestScore = prefs[KEY_QUIZ_BEST_SCORE] ?: 0,
+            rulepackAutoSyncEnabled = prefs[KEY_RULEPACK_AUTO_SYNC] ?: false,
+            rulepackVersion = prefs[KEY_RULEPACK_VERSION] ?: 1,
+            rulepackLastSyncStatus = prefs[KEY_RULEPACK_SYNC_STATUS]
+                ?: "Đang dùng bộ quy tắc gốc (v1)"
         )
     }
 
@@ -76,6 +83,19 @@ class SecurityPreferencesDataStore(private val context: Context) {
         }
     }
 
+    suspend fun setRulepackAutoSyncEnabled(enabled: Boolean) {
+        context.securityDataStore.edit { prefs ->
+            prefs[KEY_RULEPACK_AUTO_SYNC] = enabled
+        }
+    }
+
+    suspend fun updateRulepackSyncMeta(version: Int, status: String) {
+        context.securityDataStore.edit { prefs ->
+            prefs[KEY_RULEPACK_VERSION] = version
+            prefs[KEY_RULEPACK_SYNC_STATUS] = status
+        }
+    }
+
     suspend fun clearAll() {
         context.securityDataStore.edit { prefs ->
             prefs.clear()
@@ -90,5 +110,8 @@ class SecurityPreferencesDataStore(private val context: Context) {
         val KEY_QUIZ_COMPLETED_IDS = stringSetPreferencesKey("quiz_completed_ids")
         val KEY_QUIZ_CORRECT_IDS = stringSetPreferencesKey("quiz_correct_ids")
         val KEY_QUIZ_BEST_SCORE = intPreferencesKey("quiz_best_score")
+        val KEY_RULEPACK_AUTO_SYNC = booleanPreferencesKey("rulepack_auto_sync")
+        val KEY_RULEPACK_VERSION = intPreferencesKey("rulepack_version")
+        val KEY_RULEPACK_SYNC_STATUS = stringPreferencesKey("rulepack_sync_status")
     }
 }

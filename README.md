@@ -106,15 +106,16 @@ flowchart TD
 - **Kiểm thử & CI**: JUnit 5, JUnit 4, MockK, JaCoCo (`>= 80%` line coverage gate), GitHub Actions (`ktlintCheck`, `:core-security:jacocoTestCoverageVerification`, `testDebugUnitTest`, `assembleDebug`)
 - **SDK Target**: `minSdk = 26` (Android 8.0) | `targetSdk = 35` (Android 15)
 
-### Chỉ số Kỹ thuật & Bảo mật Đã Kiểm chứng (`v1.0.0-rc1`)
+### Chỉ số Kỹ thuật & Bảo mật Đã Kiểm chứng (`v1.1.0`)
 
 | Hạng mục | Chỉ số thực đo | Cổng mục tiêu | Trạng thái |
 |---|---|---|---|
-| **Unit Tests toàn dự án** | **94 / 94 PASS** (`:core-security`: 76, `:core-data`: 4, `:app`: 14) | `>= 60` (`:core-security`) | **PASS** |
-| **JaCoCo (`:core-security`)** | **98.92% LINE** (`1562/1579`), **81.98% BRANCH** (`637/777`) | `>= 80%` LINE | **PASS** |
+| **Unit Tests toàn dự án** | **112 / 112 PASS** (`:core-security`: 83, `:core-data`: 4, `:app`: 25) | `>= 60` (`:core-security`) | **PASS** |
+| **JaCoCo (`:core-security`)** | **97.09% LINE** (`1702/1753`), **78.35% BRANCH** (`713/910`) | `>= 80%` LINE | **PASS** |
 | **Benchmark 60 mẫu VN** | **Recall 92.5%** (`37/40`), **FP 0.0%** (`0/20`), **0.67 ms** TB | Recall `>= 90%`, FP `<= 5%` | **PASS** |
-| **Release `.aab` (R8/ProGuard)** | **3.10 MB** (`3,255,377` bytes); unsigned `.apk`: **1.31 MB** | `< 15 MB` | **PASS** |
-| **Quyền cấm trong `v1.0`** | **0** (`INTERNET`, `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `READ_SMS`) | `0` | **PASS** |
+| **Release `.aab` (R8/ProGuard)** | **3.58 MB** (`3,753,206` bytes); unsigned `.apk`: **1.50 MB** | `< 15 MB` | **PASS** |
+| **Quyền cấm (`v1.1.0`)** | **0** (`BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `READ_SMS`) | `0` | **PASS** |
+| **Quyền mạng (`v1.1.0`)** | `INTERNET` chỉ cho **tải 1 chiều Ed25519 rulepack (Opt-in, mặc định TẮT)** | Zero telemetry | **PASS** |
 | **Rò rỉ log trong `src/main`** | **0** lời gọi `android.util.Log` / `println(` | `0` | **PASS** |
 
 ### Điểm nhấn Kỹ thuật Bảo mật (Portfolio Highlights)
