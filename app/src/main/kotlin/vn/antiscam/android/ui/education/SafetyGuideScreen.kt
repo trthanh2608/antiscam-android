@@ -3,7 +3,6 @@ package vn.antiscam.android.ui.education
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +33,7 @@ import vn.antiscam.android.alert.VoiceAlertPlayer
 import vn.antiscam.android.education.EducationCategory
 import vn.antiscam.android.education.SafetyGuideRepository
 import vn.antiscam.android.education.SafetyTipCard
+import vn.antiscam.android.ui.theme.AntiScamTopBar
 import vn.antiscam.android.ui.theme.CautionOnSurface
 import vn.antiscam.android.ui.theme.CautionSurface
 import vn.antiscam.android.ui.theme.SafeOnSurface
@@ -63,25 +62,14 @@ fun SafetyGuideScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedButton(
-                        onClick = {
-                            voicePlayer.stop()
-                            onBack()
-                        },
-                        modifier = Modifier.height(52.dp)
-                    ) {
-                        Text("← Quay lại", style = MaterialTheme.typography.bodyLarge)
+                AntiScamTopBar(
+                    title = "Cẩm Nang An Toàn",
+                    subtitle = "9 mẹo dễ nhớ, không cần mạng",
+                    onBack = {
+                        voicePlayer.stop()
+                        onBack()
                     }
-                    Text(
-                        text = "Cẩm Nang An Toàn",
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                }
+                )
             }
 
             item {

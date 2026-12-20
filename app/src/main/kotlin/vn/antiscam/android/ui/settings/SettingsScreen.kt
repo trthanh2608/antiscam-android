@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import vn.antiscam.android.rulepack.RulepackSyncManager
 import vn.antiscam.android.rulepack.RulepackSyncOutcome
+import vn.antiscam.android.ui.theme.AntiScamTopBar
 import vn.antiscam.android.util.PermissionChecker
 import vn.antiscam.core.data.local.dao.AlertHistoryDao
 import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
@@ -59,22 +60,11 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onBack,
-                    modifier = Modifier.height(52.dp)
-                ) {
-                    Text("← Quay lại", style = MaterialTheme.typography.bodyLarge)
-                }
-                Text(
-                    text = "Cài đặt Người thiết lập",
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
-            }
+            AntiScamTopBar(
+                title = "Cài đặt",
+                subtitle = "Dành cho người thiết lập (khóa PIN)",
+                onBack = onBack
+            )
 
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(

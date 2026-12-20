@@ -4,7 +4,10 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,7 +15,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -32,18 +38,29 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import kotlinx.coroutines.launch
+import vn.antiscam.android.ui.theme.CardBorder
 import vn.antiscam.android.ui.theme.CautionOnSurface
 import vn.antiscam.android.ui.theme.CautionSurface
 import vn.antiscam.android.ui.theme.CriticalRed
+import vn.antiscam.android.ui.theme.HeroBlueEnd
+import vn.antiscam.android.ui.theme.HeroBlueStart
+import vn.antiscam.android.ui.theme.HighContrastText
+import vn.antiscam.android.ui.theme.MutedText
 import vn.antiscam.android.ui.theme.SafeOnSurface
 import vn.antiscam.android.ui.theme.SafeSurface
 import vn.antiscam.android.util.PermissionChecker
@@ -98,16 +115,31 @@ fun OnboardingScreen(preferencesDataStore: SecurityPreferencesDataStore, onCompl
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                text = "THIẾT LẬP LÁ CHẮN GIA ĐÌNH (Bước $currentStep/4)",
-                style = MaterialTheme.typography.titleLarge
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "Bước $currentStep / 4",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "Thiết lập Lá Chắn Gia Đình",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = HighContrastText
+                )
+                Text(
+                    text = "Hoàn tất nhanh trong 1 phút để bảo vệ điện thoại bố mẹ.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MutedText
+                )
+            }
 
             LinearProgressIndicator(
                 progress = { currentStep / 4f },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(10.dp)
+                    .clip(RoundedCornerShape(8.dp))
             )
 
             when (currentStep) {
@@ -221,34 +253,72 @@ fun OnboardingScreen(preferencesDataStore: SecurityPreferencesDataStore, onCompl
 
 @Composable
 private fun StepWelcomeCard() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = SafeSurface,
-            contentColor = SafeOnSurface
-        )
-    ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
-            Text(
-                text = "Bảo vệ bố mẹ khỏi tin nhắn & đường link lừa đảo",
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                text = "• Hoạt động 100% không cần mạng Internet.",
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                text = "• Tin nhắn bình thường chỉ kiểm tra tạm trên RAM và " +
-                    "KHÔNG BAO GIỜ bị lưu lại.",
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                text = "• Chỉ người thiết lập (có mã PIN) mới mở được phần Cài đặt.",
-                style = MaterialTheme.typography.bodyLarge
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Brush.linearGradient(listOf(HeroBlueStart, HeroBlueEnd)))
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.2f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(text = "🛡️", fontSize = 36.sp)
+                }
+                Text(
+                    text = "Lá chắn số cho gia đình Việt",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.White
+                )
+                Text(
+                    text = "Bảo vệ ông bà, bố mẹ trước tin nhắn, đường link và " +
+                        "tệp .apk giả mạo.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.White.copy(alpha = 0.92f)
+                )
+            }
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            border = BorderStroke(1.dp, CardBorder)
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Cam kết quyền riêng tư",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = HighContrastText
+                )
+                Text(
+                    text = "✓ Xử lý 100% cục bộ trên máy — không gửi tin nhắn đi đâu.",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = "✓ Tin nhắn bình thường chỉ quét tạm trên RAM, không lưu lại.",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = "✓ Chỉ người thiết lập (có mã PIN) mới mở được Cài đặt.",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
         }
     }
 }

@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import vn.antiscam.android.family.QrBitmapGenerator
+import vn.antiscam.android.ui.theme.AntiScamTopBar
 import vn.antiscam.core.data.local.dao.AlertHistoryDao
 import vn.antiscam.core.data.local.dao.FamilyGuardianDao
 import vn.antiscam.core.data.local.entity.AlertHistoryEntity
@@ -89,19 +90,11 @@ fun FamilyGuardianScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedButton(onClick = onBack, modifier = Modifier.height(52.dp)) {
-                    Text("← Quay lại", style = MaterialTheme.typography.bodyLarge)
-                }
-                Text(
-                    text = "Liên kết Gia đình",
-                    style = MaterialTheme.typography.titleLarge
-                )
-            }
+            AntiScamTopBar(
+                title = "Liên kết Gia đình",
+                subtitle = "Opt-in • Mã hóa AES-256-GCM",
+                onBack = onBack
+            )
 
             ConsentSettingsCard(
                 settings = settings,

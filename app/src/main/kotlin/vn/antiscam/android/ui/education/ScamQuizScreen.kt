@@ -42,6 +42,7 @@ import vn.antiscam.android.alert.VoiceAlertPlayer
 import vn.antiscam.android.education.QuizSpeechBuilder
 import vn.antiscam.android.education.ScamEducationRepository
 import vn.antiscam.android.education.ScamQuizScenario
+import vn.antiscam.android.ui.theme.AntiScamTopBar
 import vn.antiscam.android.ui.theme.CautionOnSurface
 import vn.antiscam.android.ui.theme.CautionSurface
 import vn.antiscam.android.ui.theme.CriticalOnRed
@@ -87,25 +88,14 @@ fun ScamQuizScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        voicePlayer.stop()
-                        onBack()
-                    },
-                    modifier = Modifier.height(52.dp)
-                ) {
-                    Text("← Về nhà", style = MaterialTheme.typography.bodyLarge)
+            AntiScamTopBar(
+                title = "Luyện Nhận Diện",
+                subtitle = "20 tình huống SMS & Zalo",
+                onBack = {
+                    voicePlayer.stop()
+                    onBack()
                 }
-                Text(
-                    text = "Luyện Nhận Diện",
-                    style = MaterialTheme.typography.titleLarge
-                )
-            }
+            )
 
             QuizProgressCard(
                 completedCount = settings.quizCompletedIds.size,
