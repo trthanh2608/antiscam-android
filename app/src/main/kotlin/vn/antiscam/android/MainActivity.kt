@@ -24,6 +24,7 @@ import vn.antiscam.android.service.ProtectionForegroundService
 import vn.antiscam.android.ui.alert.FullScreenAlertActivity
 import vn.antiscam.android.ui.education.SafetyGuideScreen
 import vn.antiscam.android.ui.education.ScamQuizScreen
+import vn.antiscam.android.ui.family.FamilyGuardianScreen
 import vn.antiscam.android.ui.guardian.AppGuardianScreen
 import vn.antiscam.android.ui.home.HomeScreen
 import vn.antiscam.android.ui.navigation.AppRoutes
@@ -138,6 +139,7 @@ private fun AntiScamAppRoot(
                 onOpenRescue = { navController.navigate(AppRoutes.RESCUE) },
                 onOpenScamQuiz = { navController.navigate(AppRoutes.SCAM_QUIZ) },
                 onOpenSafetyGuide = { navController.navigate(AppRoutes.SAFETY_GUIDE) },
+                onOpenFamilyGuardian = { navController.navigate(AppRoutes.FAMILY_GUARDIAN) },
                 onPracticeAlert = {
                     val sampleIntent = Intent(app, FullScreenAlertActivity::class.java).apply {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -189,6 +191,16 @@ private fun AntiScamAppRoot(
             )
         }
 
+        composable(AppRoutes.FAMILY_GUARDIAN) {
+            FamilyGuardianScreen(
+                settings = settings,
+                familyGuardianDao = container.familyGuardianDao,
+                alertHistoryDao = container.alertHistoryDao,
+                preferencesDataStore = container.preferencesDataStore,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
         composable(AppRoutes.APP_GUARDIAN) {
             AppGuardianScreen(
                 auditor = container.packageSecurityAuditor,
@@ -234,6 +246,7 @@ private fun AntiScamAppRoot(
                 rulepackSyncManager = container.rulepackSyncManager,
                 onOpenAlertHistory = { navController.navigate(AppRoutes.ALERT_HISTORY) },
                 onOpenTrustRules = { navController.navigate(AppRoutes.TRUST_RULES) },
+                onOpenFamilyGuardian = { navController.navigate(AppRoutes.FAMILY_GUARDIAN) },
                 onOpenPrivacyCenter = { navController.navigate(AppRoutes.PRIVACY_CENTER) },
                 onReopenOnboarding = {
                     navController.navigate(AppRoutes.ONBOARDING) {

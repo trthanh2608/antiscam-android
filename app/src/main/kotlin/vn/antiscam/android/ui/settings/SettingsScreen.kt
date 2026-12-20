@@ -40,6 +40,7 @@ fun SettingsScreen(
     rulepackSyncManager: RulepackSyncManager,
     onOpenAlertHistory: () -> Unit,
     onOpenTrustRules: () -> Unit,
+    onOpenFamilyGuardian: () -> Unit,
     onOpenPrivacyCenter: () -> Unit,
     onReopenOnboarding: () -> Unit,
     onBack: () -> Unit
@@ -179,6 +180,18 @@ fun SettingsScreen(
                     .height(58.dp)
             ) {
                 Text("🛡️ DANH SÁCH CHẶN / TIN CẬY", style = MaterialTheme.typography.labelLarge)
+            }
+
+            Button(
+                onClick = onOpenFamilyGuardian,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text(
+                    text = "👨‍👩‍👧 LIÊN KẾT GIA ĐÌNH (OPT-IN)",
+                    style = MaterialTheme.typography.labelLarge
+                )
             }
 
             Button(

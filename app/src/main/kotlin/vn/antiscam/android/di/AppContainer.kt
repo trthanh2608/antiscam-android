@@ -21,6 +21,7 @@ class AppContainer(context: Context) {
     val alertHistoryDao by lazy { database.alertHistoryDao() }
     val trustedAppDao by lazy { database.trustedAppDao() }
     val customRuleDao by lazy { database.customRuleDao() }
+    val familyGuardianDao by lazy { database.familyGuardianDao() }
     val preferencesDataStore: SecurityPreferencesDataStore by lazy {
         SecurityPreferencesDataStore(appContext)
     }
@@ -29,7 +30,8 @@ class AppContainer(context: Context) {
             alertHistoryDao = alertHistoryDao,
             trustedAppDao = trustedAppDao,
             customRuleDao = customRuleDao,
-            preferencesDataStore = preferencesDataStore
+            preferencesDataStore = preferencesDataStore,
+            familyGuardianDao = familyGuardianDao
         )
     }
     val rulepackSyncManager: RulepackSyncManager by lazy {

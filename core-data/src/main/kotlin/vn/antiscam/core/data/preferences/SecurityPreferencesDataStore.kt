@@ -26,7 +26,9 @@ data class SecuritySettings(
     val quizBestScore: Int = 0,
     val rulepackAutoSyncEnabled: Boolean = false,
     val rulepackVersion: Int = 1,
-    val rulepackLastSyncStatus: String = "Đang dùng bộ quy tắc gốc (v1)"
+    val rulepackLastSyncStatus: String = "Đang dùng bộ quy tắc gốc (v1)",
+    val familyOptInEnabled: Boolean = false,
+    val familySmsFallbackEnabled: Boolean = false
 )
 
 class SecurityPreferencesDataStore(private val context: Context) {
@@ -43,7 +45,9 @@ class SecurityPreferencesDataStore(private val context: Context) {
             rulepackAutoSyncEnabled = prefs[KEY_RULEPACK_AUTO_SYNC] ?: false,
             rulepackVersion = prefs[KEY_RULEPACK_VERSION] ?: 1,
             rulepackLastSyncStatus = prefs[KEY_RULEPACK_SYNC_STATUS]
-                ?: "Đang dùng bộ quy tắc gốc (v1)"
+                ?: "Đang dùng bộ quy tắc gốc (v1)",
+            familyOptInEnabled = prefs[KEY_FAMILY_OPT_IN] ?: false,
+            familySmsFallbackEnabled = prefs[KEY_FAMILY_SMS_FALLBACK] ?: false
         )
     }
 
@@ -96,6 +100,18 @@ class SecurityPreferencesDataStore(private val context: Context) {
         }
     }
 
+    suspend fun setFamilyOptInEnabled(enabled: Boolean) {
+        context.securityDataStore.edit { prefs ->
+            prefs[KEY_FAMILY_OPT_IN] = enabled
+        }
+    }
+
+    suspend fun setFamilySmsFallbackEnabled(enabled: Boolean) {
+        context.securityDataStore.edit { prefs ->
+            prefs[KEY_FAMILY_SMS_FALLBACK] = enabled
+        }
+    }
+
     suspend fun clearAll() {
         context.securityDataStore.edit { prefs ->
             prefs.clear()
@@ -113,5 +129,7 @@ class SecurityPreferencesDataStore(private val context: Context) {
         val KEY_RULEPACK_AUTO_SYNC = booleanPreferencesKey("rulepack_auto_sync")
         val KEY_RULEPACK_VERSION = intPreferencesKey("rulepack_version")
         val KEY_RULEPACK_SYNC_STATUS = stringPreferencesKey("rulepack_sync_status")
+        val KEY_FAMILY_OPT_IN = booleanPreferencesKey("family_opt_in_enabled")
+        val KEY_FAMILY_SMS_FALLBACK = booleanPreferencesKey("family_sms_fallback_enabled")
     }
 }

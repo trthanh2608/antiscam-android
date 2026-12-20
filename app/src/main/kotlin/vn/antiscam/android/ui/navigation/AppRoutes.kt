@@ -8,6 +8,7 @@ object AppRoutes {
     const val RESCUE = "rescue"
     const val SCAM_QUIZ = "scam_quiz"
     const val SAFETY_GUIDE = "safety_guide"
+    const val FAMILY_GUARDIAN = "family_guardian"
     const val SETTINGS_PIN = "settings_pin"
     const val SETTINGS = "settings"
     const val ALERT_HISTORY = "alert_history"

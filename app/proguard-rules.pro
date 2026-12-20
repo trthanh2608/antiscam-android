@@ -4,9 +4,10 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Core security models and registries
+# Core security models, registries, and family guardian payloads
 -keep class vn.antiscam.core.security.model.** { *; }
 -keep class vn.antiscam.core.security.registry.** { *; }
+-keep class vn.antiscam.core.security.family.** { *; }
 
 # Core data Room database, entities, and DAOs
 -keep class vn.antiscam.core.data.local.** { *; }

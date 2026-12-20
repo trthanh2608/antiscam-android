@@ -3,6 +3,7 @@ package vn.antiscam.core.data.repository
 import kotlinx.coroutines.flow.Flow
 import vn.antiscam.core.data.local.dao.AlertHistoryDao
 import vn.antiscam.core.data.local.dao.CustomRuleDao
+import vn.antiscam.core.data.local.dao.FamilyGuardianDao
 import vn.antiscam.core.data.local.dao.TrustedAppDao
 import vn.antiscam.core.data.local.entity.AlertHistoryEntity
 import vn.antiscam.core.data.local.entity.CustomRuleEntity
@@ -17,7 +18,8 @@ class PrivacyVaultRepository(
     private val alertHistoryDao: AlertHistoryDao,
     private val trustedAppDao: TrustedAppDao,
     private val customRuleDao: CustomRuleDao,
-    private val preferencesDataStore: SecurityPreferencesDataStore
+    private val preferencesDataStore: SecurityPreferencesDataStore,
+    private val familyGuardianDao: FamilyGuardianDao? = null
 ) {
 
     fun observeAlerts(): Flow<List<AlertHistoryEntity>> = alertHistoryDao.observeAll()
@@ -68,6 +70,7 @@ class PrivacyVaultRepository(
         alertHistoryDao.deleteAll()
         trustedAppDao.deleteAll()
         customRuleDao.deleteAll()
+        familyGuardianDao?.deleteAll()
         preferencesDataStore.clearAll()
     }
 

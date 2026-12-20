@@ -47,6 +47,7 @@ fun HomeScreen(
     onOpenRescue: () -> Unit,
     onOpenScamQuiz: () -> Unit,
     onOpenSafetyGuide: () -> Unit,
+    onOpenFamilyGuardian: () -> Unit,
     onPracticeAlert: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -207,6 +208,18 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "📖 CẨM NANG PHÒNG TRÁNH LỪA ĐẢO",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenFamilyGuardian,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text(
+                    text = "👨‍👩‍👧 LIÊN KẾT GIA ĐÌNH (OPT-IN)",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
