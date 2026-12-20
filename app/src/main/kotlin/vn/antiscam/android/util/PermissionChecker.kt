@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import vn.antiscam.android.service.ScamNotificationListener
 
 /**
- * Checks runtime/special permissions and opens system settings or dialer safely.
+ * Checks runtime/special permissions and opens system settings, uninstall prompt, or dialer.
  * Strictly uses ACTION_DIAL (never ACTION_CALL) per PROJECT_RULES.md.
  */
 object PermissionChecker {
@@ -43,6 +43,29 @@ object PermissionChecker {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
+    }
+
+    fun openAppDetailsSettings(context: Context, packageName: String) {
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", packageName, null)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(intent) }
+    }
+
+    fun openAccessibilitySettings(context: Context) {
+        val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(intent) }
+    }
+
+    fun requestUninstallPackage(context: Context, packageName: String) {
+        val intent = Intent(Intent.ACTION_DELETE).apply {
+            data = Uri.fromParts("package", packageName, null)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(intent) }
     }
 
     fun openDialer(context: Context, phoneNumber: String) {

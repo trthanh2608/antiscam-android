@@ -38,7 +38,12 @@ import vn.antiscam.android.ui.theme.SafeSurface
 import vn.antiscam.android.util.PermissionChecker
 
 @Composable
-fun HomeScreen(emergencyPhone: String, onOpenScanner: () -> Unit, onOpenSettings: () -> Unit) {
+fun HomeScreen(
+    emergencyPhone: String,
+    onOpenScanner: () -> Unit,
+    onOpenAppGuardian: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
     val context = LocalContext.current
     val lifecycleOwner = context as? LifecycleOwner
     var listenerEnabled by remember {
@@ -144,6 +149,18 @@ fun HomeScreen(emergencyPhone: String, onOpenScanner: () -> Unit, onOpenSettings
             ) {
                 Text(
                     text = "🔍 KIỂM TRA TIN NHẮN / ĐƯỜNG LINK",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            Button(
+                onClick = onOpenAppGuardian,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+            ) {
+                Text(
+                    text = "🛡️ KIỂM TRA ỨNG DỤNG TRÊN MÁY",
                     style = MaterialTheme.typography.labelLarge
                 )
             }

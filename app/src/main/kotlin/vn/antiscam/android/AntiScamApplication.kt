@@ -13,12 +13,13 @@ class AntiScamApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
-        createAlertNotificationChannel()
+        createNotificationChannels()
     }
 
-    private fun createAlertNotificationChannel() {
+    private fun createNotificationChannels() {
         val manager = getSystemService(NotificationManager::class.java) ?: return
-        val channel = NotificationChannel(
+
+        val alertChannel = NotificationChannel(
             CHANNEL_SCAM_ALERTS,
             "Cảnh báo lừa đảo",
             NotificationManager.IMPORTANCE_HIGH
@@ -26,10 +27,21 @@ class AntiScamApplication : Application() {
             description = "Thông báo ưu tiên khi phát hiện tin nhắn hoặc " +
                 "đường link nghi ngờ lừa đảo."
         }
-        manager.createNotificationChannel(channel)
+
+        val statusChannel = NotificationChannel(
+            CHANNEL_PROTECTION_STATUS,
+            "Trạng thái bảo vệ",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "Hiển thị khi ứng dụng đang giám sát tệp .apk và ứng dụng mới cài."
+        }
+
+        manager.createNotificationChannel(alertChannel)
+        manager.createNotificationChannel(statusChannel)
     }
 
     companion object {
         const val CHANNEL_SCAM_ALERTS = "scam_alerts_high"
+        const val CHANNEL_PROTECTION_STATUS = "protection_status"
     }
 }

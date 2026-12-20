@@ -1,6 +1,7 @@
 package vn.antiscam.android.di
 
 import android.content.Context
+import vn.antiscam.android.guardian.ApkScanDebouncer
 import vn.antiscam.android.service.NotificationCooldownTracker
 import vn.antiscam.core.data.local.AntiScamDatabase
 import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
@@ -15,10 +16,12 @@ class AppContainer(context: Context) {
 
     val database: AntiScamDatabase by lazy { AntiScamDatabase.create(appContext) }
     val alertHistoryDao by lazy { database.alertHistoryDao() }
+    val trustedAppDao by lazy { database.trustedAppDao() }
     val preferencesDataStore: SecurityPreferencesDataStore by lazy {
         SecurityPreferencesDataStore(appContext)
     }
     val scamDetectionEngine: ScamDetectionEngine by lazy { ScamDetectionEngine() }
     val packageSecurityAuditor: PackageSecurityAuditor by lazy { PackageSecurityAuditor() }
+    val apkScanDebouncer: ApkScanDebouncer by lazy { ApkScanDebouncer() }
     val cooldownTracker: NotificationCooldownTracker by lazy { NotificationCooldownTracker() }
 }

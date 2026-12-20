@@ -8,7 +8,7 @@ import org.junit.Test
 class ManifestComplianceTest {
 
     @Test
-    fun `v1 manifest must not declare forbidden permissions and must configure module1 entries`() {
+    fun `v1 manifest must not declare forbidden permissions and must configure modules 1 and 2`() {
         val manifestFile = listOf(
             File("src/main/AndroidManifest.xml"),
             File("app/src/main/AndroidManifest.xml")
@@ -55,6 +55,19 @@ class ManifestComplianceTest {
         assertTrue(
             "ScamNotificationListener must have android:exported=\"true\" for system binding",
             listenerRegex.containsMatchIn(content)
+        )
+        assertTrue(
+            "Manifest must declare ProtectionForegroundService",
+            content.contains("ProtectionForegroundService")
+        )
+        assertTrue(
+            "ProtectionForegroundService must declare specialUse type and subtype property",
+            content.contains("""android:foregroundServiceType="specialUse"""") &&
+                content.contains("PROPERTY_SPECIAL_USE_FGS_SUBTYPE")
+        )
+        assertTrue(
+            "Manifest must declare BootReceiver and PackageAddedReceiver",
+            content.contains("BootReceiver") && content.contains("PackageAddedReceiver")
         )
     }
 }

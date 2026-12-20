@@ -4,6 +4,7 @@ object AppRoutes {
     const val ONBOARDING = "onboarding"
     const val HOME = "home"
     const val SCANNER = "scanner"
+    const val APP_GUARDIAN = "app_guardian"
     const val SETTINGS_PIN = "settings_pin"
     const val SETTINGS = "settings"
 }

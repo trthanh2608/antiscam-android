@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import vn.antiscam.android.service.ProtectionForegroundService
+import vn.antiscam.android.ui.guardian.AppGuardianScreen
 import vn.antiscam.android.ui.home.HomeScreen
 import vn.antiscam.android.ui.navigation.AppRoutes
 import vn.antiscam.android.ui.onboarding.OnboardingScreen
@@ -90,6 +92,12 @@ private fun AntiScamAppRoot(
     val navController = rememberNavController()
     val startRoute = if (settings.isOnboardingCompleted) AppRoutes.HOME else AppRoutes.ONBOARDING
 
+    LaunchedEffect(settings.isOnboardingCompleted) {
+        if (settings.isOnboardingCompleted) {
+            ProtectionForegroundService.startSafely(app)
+        }
+    }
+
     LaunchedEffect(pendingSharedText) {
         if (!pendingSharedText.isNullOrBlank()) {
             navController.navigate(AppRoutes.SCANNER) {
@@ -117,6 +125,7 @@ private fun AntiScamAppRoot(
             HomeScreen(
                 emergencyPhone = settings.emergencyPhoneNumber,
                 onOpenScanner = { navController.navigate(AppRoutes.SCANNER) },
+                onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
                 onOpenSettings = {
                     if (settings.pinHash.isNotBlank()) {
                         navController.navigate(AppRoutes.SETTINGS_PIN)
@@ -124,6 +133,14 @@ private fun AntiScamAppRoot(
                         navController.navigate(AppRoutes.SETTINGS)
                     }
                 }
+            )
+        }
+
+        composable(AppRoutes.APP_GUARDIAN) {
+            AppGuardianScreen(
+                auditor = container.packageSecurityAuditor,
+                trustedAppDao = container.trustedAppDao,
+                onBack = { navController.popBackStack() }
             )
         }
 
