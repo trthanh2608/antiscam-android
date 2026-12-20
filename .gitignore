@@ -36,3 +36,6 @@ google-services.json
 
 # Local AI agent metadata
 .agents/
+
+# IDE Kotlin output folders
+bin/

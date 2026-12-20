@@ -13,14 +13,19 @@ import vn.antiscam.core.security.model.TriggeredSignal
  * (APK-01..APK-09) in pure Kotlin without Android SDK dependencies.
  */
 class PackageSecurityAuditor(
-    private val riskScoreAggregator: RiskScoreAggregator = RiskScoreAggregator()
+    private val riskScoreAggregator: RiskScoreAggregator = RiskScoreAggregator(),
+    private val impersonationDetector: AppImpersonationDetector = AppImpersonationDetector()
 ) {
 
     fun audit(
         input: PackageAuditInput,
         additionalSignals: List<TriggeredSignal> = emptyList()
     ): RiskReport {
-        val signals = collectSignals(input) + additionalSignals
+        val signals = (
+            collectSignals(input) +
+                impersonationDetector.detect(input) +
+                additionalSignals
+            ).distinctBy { it.id }
         val aggregated = riskScoreAggregator.aggregate(
             signals = signals,
             isFullyWhitelisted = input.isUserTrusted
