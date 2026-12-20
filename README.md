@@ -2,7 +2,7 @@
 
 > **Ứng dụng Android bảo vệ người dùng (đặc biệt là người lớn tuổi) trước các kịch bản lừa đảo trực tuyến tại Việt Nam — kiến trúc Offline-first, không theo dõi người dùng, giải thích rủi ro rõ ràng bằng tiếng Việt.**
 
-[![Release Target](https://img.shields.io/badge/Target-v1.0%20Offline%20Core-2F5597)](#l%E1%BB%99-tr%C3%ACnh-ph%C3%A1t-h%C3%A0nh-3-m%E1%BB%91c)
+[![Release Target](https://img.shields.io/badge/Version-v2.0.0%20(6%20Modules)-2F5597)](#l%E1%BB%99-tr%C3%ACnh-ph%C3%A1t-h%C3%A0nh-3-m%E1%BB%91c)
 [![Platform](https://img.shields.io/badge/Android-API%2026%E2%80%9335-3DDC84?logo=android&logoColor=white)](#c%C3%B4ng-ngh%E1%BB%87--c%E1%BA%A5u-tr%C3%BAc-d%E1%BB%B1-%C3%A1n)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20Multi--Module-5383EC)](#ki%E1%BA%BFn-tr%C3%BAc-6-module)
 [![Privacy](https://img.shields.io/badge/Privacy-Zero%20Telemetry-success)](#cam-k%E1%BA%BFt-offline-first--quy%E1%BB%81n-ri%C3%AAng-t%C6%B0)
@@ -106,43 +106,43 @@ flowchart TD
 - **Kiểm thử & CI**: JUnit 5, JUnit 4, MockK, JaCoCo (`>= 80%` line coverage gate), GitHub Actions (`ktlintCheck`, `:core-security:jacocoTestCoverageVerification`, `testDebugUnitTest`, `assembleDebug`)
 - **SDK Target**: `minSdk = 26` (Android 8.0) | `targetSdk = 35` (Android 15)
 
-### Chỉ số Kỹ thuật & Bảo mật Đã Kiểm chứng (`v1.1.0`)
+### Chỉ số Kỹ thuật & Bảo mật Đã Kiểm chứng (`v2.0.0` — Full 6 Modules)
 
 | Hạng mục | Chỉ số thực đo | Cổng mục tiêu | Trạng thái |
 |---|---|---|---|
-| **Unit Tests toàn dự án** | **112 / 112 PASS** (`:core-security`: 83, `:core-data`: 4, `:app`: 25) | `>= 60` (`:core-security`) | **PASS** |
-| **JaCoCo (`:core-security`)** | **97.09% LINE** (`1702/1753`), **78.35% BRANCH** (`713/910`) | `>= 80%` LINE | **PASS** |
+| **Unit Tests toàn dự án** | **122 / 122 PASS** (`:core-security`: 89, `:core-data`: 4, `:app`: 29) | `>= 60` (`:core-security`) | **PASS** |
+| **JaCoCo (`:core-security`)** | **96.91% LINE** (`1848/1907`), **76.97% BRANCH** (`752/977`) | `>= 80%` LINE | **PASS** |
 | **Benchmark 60 mẫu VN** | **Recall 92.5%** (`37/40`), **FP 0.0%** (`0/20`), **0.67 ms** TB | Recall `>= 90%`, FP `<= 5%` | **PASS** |
-| **Release `.aab` (R8/ProGuard)** | **3.58 MB** (`3,753,206` bytes); unsigned `.apk`: **1.50 MB** | `< 15 MB` | **PASS** |
-| **Quyền cấm (`v1.1.0`)** | **0** (`BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `READ_SMS`) | `0` | **PASS** |
-| **Quyền mạng (`v1.1.0`)** | `INTERNET` chỉ cho **tải 1 chiều Ed25519 rulepack (Opt-in, mặc định TẮT)** | Zero telemetry | **PASS** |
+| **Release `.aab` (R8/ProGuard)** | **3.67 MB** (`3,849,806` bytes); unsigned `.apk`: **1.53 MB** | `< 15 MB` | **PASS** |
+| **Quyền cấm (`v2.0.0`)** | **0** (`BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `READ_SMS`, `SEND_SMS`, `CAMERA`) | `0` | **PASS** |
+| **Quyền mạng (`v2.0.0`)** | `INTERNET` chỉ cho **Ed25519 rulepack (Opt-in)** & **AES-256-GCM Family Alert (Opt-in)** | Zero telemetry | **PASS** |
 | **Rò rỉ log trong `src/main`** | **0** lời gọi `android.util.Log` / `println(` | `0` | **PASS** |
 
 ### Điểm nhấn Kỹ thuật Bảo mật (Portfolio Highlights)
-- **Tách lõi bảo mật thuần Kotlin JVM (`:core-security`)**: Kiểm thử độc lập, zero Android SDK dependency, chạy nhanh `0.67 ms`/tin nhắn và bao phủ dòng `98.92%`.
+- **Tách lõi bảo mật thuần Kotlin JVM (`:core-security`)**: Kiểm thử độc lập, zero Android SDK dependency, chạy nhanh `0.67 ms`/tin nhắn và bao phủ dòng `96.91%`.
 - **Phòng thủ chiều sâu trước mã độc & giả mạo**: Đối chiếu homoglyph/punycode (`URL-03`), tổ hợp quyền Banking Trojan (`APK-08`), giả danh 23 app chính chủ VN (`IMP-01..05`) kèm hỗ trợ ghim chứng thư SHA-256 (`IMP-02`).
-- **Privacy-by-Design thực chất**: Cấm quyền `INTERNET` ngay từ Manifest và CI gate, quét thông báo SMS/Zalo trên RAM (SHA-256 cooldown 5 phút), tắt `allowBackup`, xóa trắng dữ liệu 1 chạm xác nhận bằng PIN.
+- **Applied Cryptography thực chiến**: **PBKDF2-HMAC-SHA256** (PIN), **RFC 8032 Ed25519** (xác thực rulepack chống sửa 1 byte & downgrade), **AES-256-GCM** (mã hóa đầu cuối cảnh báo gia đình), mã ghép đôi 6 số/QR 5 phút dùng 1 lần.
+- **Privacy-by-Design thực chất**: Cấm `AccessibilityService` / `READ_SMS` / `CALL_PHONE` / `SEND_SMS` / `CAMERA`, quét thông báo RAM-only, tắt `allowBackup`, xóa trắng dữ liệu 1 chạm xác nhận bằng PIN.
 
 ---
 
 ## 6. Danh mục tài liệu dự án
 
-### Tài liệu đã hoàn thiện (Sprint 0–4 — `v1.0.0-rc1`)
+### Toàn bộ tài liệu đã hoàn thiện (Sprint 0–6 — `v2.0.0`)
 - [PROJECT_RULES.md](PROJECT_RULES.md) — Bộ luật kỹ thuật, quy tắc bảo mật, quyền Android được phép/bị cấm, chuẩn Accessibility & quy trình Git/CI.
 - [SECURITY.md](SECURITY.md) — Chính sách báo cáo lỗ hổng bảo mật, cam kết kiến trúc và giới hạn kỹ thuật trung thực.
-- [CHANGELOG.md](CHANGELOG.md) — Nhật ký thay đổi từ Sprint 0 đến `v1.0.0-rc1`.
+- [CHANGELOG.md](CHANGELOG.md) — Nhật ký thay đổi đầy đủ từ `v0.1.0` đến `v2.0.0`.
 - [docs/01_PRD_AND_SCOPE.md](docs/01_PRD_AND_SCOPE.md) — Đặc tả yêu cầu sản phẩm (PRD), 3 chân dung người dùng, phạm vi `v1.0 / v1.1 / v2.0` và ma trận lưu trữ dữ liệu Privacy-by-Design.
 - [docs/02_THREAT_MODEL.md](docs/02_THREAT_MODEL.md) — Mô hình đe dọa (STRIDE + Attack Tree 4 kịch bản lừa đảo VN), biên tin cậy và giới hạn kỹ thuật trung thực.
 - [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) — Kiến trúc Clean Architecture đa module (`:core-security`, `:core-data`, `:app`), luồng dữ liệu & ADR.
 - [docs/04_DETECTION_SPEC.md](docs/04_DETECTION_SPEC.md) — Đặc tả Detection Engine với 44 dấu hiệu có trọng số, công thức điểm rủi ro `0–100`, danh bạ ứng dụng chính chủ VN (SHA-256) và chuẩn `RiskReport`.
 - [docs/05_UX_ACCESSIBILITY_GUIDE.md](docs/05_UX_ACCESSIBILITY_GUIDE.md) — Hướng dẫn thiết kế UI/UX cho người lớn tuổi (`>= 20sp`, WCAG AAA) & wireframe 6 màn hình cốt lõi.
-- [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md) — Ma trận kiểm thử tự động (94 test, JaCoCo `98.92%` line coverage), benchmark 60 mẫu, bảng test APK/Trojan và quy trình hardening 48h trên máy OEM (`PENDING_REAL_DEVICE_RUN`).
-- [PRIVACY_POLICY.md](PRIVACY_POLICY.md) — Chính sách quyền riêng tư song ngữ Việt–Anh (sẵn sàng host GitHub Pages), khớp 100% với bản `v1.0` không quyền `INTERNET`.
-- [docs/07_PLAY_STORE_COMPLIANCE.md](docs/07_PLAY_STORE_COMPLIANCE.md) — Hồ sơ nộp Google Play Closed Testing: kết quả `.aab` R8 (`3.10 MB`), Data Safety, giải trình 4 quyền nhạy cảm, kịch bản video 45s, store listing VN/EN và hướng dẫn ký keystore.
+- [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md) — Ma trận kiểm thử tự động, benchmark 60 mẫu, bảng test APK/Trojan và quy trình hardening 48h trên máy OEM (`PENDING_REAL_DEVICE_RUN`).
+- [PRIVACY_POLICY.md](PRIVACY_POLICY.md) — Chính sách quyền riêng tư song ngữ Việt–Anh (`v2.0.0`, sẵn sàng host GitHub Pages).
+- [docs/07_PLAY_STORE_COMPLIANCE.md](docs/07_PLAY_STORE_COMPLIANCE.md) — Hồ sơ nộp Google Play Closed Testing: Data Safety, giải trình 4 quyền nhạy cảm, kịch bản video 45s, store listing VN/EN và hướng dẫn ký keystore.
 - [docs/07B_CLOSED_TESTING_AND_LAUNCH.md](docs/07B_CLOSED_TESTING_AND_LAUNCH.md) — Nhật ký vận hành Closed Testing 14 ngày (`PENDING_CLOSED_TESTING_START`), quy trình vá `v1.0.1`, bản nháp đơn xin Production và bài viết seeding cộng đồng.
-
-### Tài liệu ở các giai đoạn tiếp theo (Sprint 6+)
-- `docs/08_OWASP_MASVS_AUDIT.md` — Báo cáo kiểm toán bảo mật theo chuẩn OWASP MASVS *(Planned — Sprint 6)*.
+- [docs/08_OWASP_MASVS_AUDIT.md](docs/08_OWASP_MASVS_AUDIT.md) — Báo cáo tự kiểm toán bảo mật **OWASP MASVS v2** (7 nhóm kiểm tra, lộ trình `v2.1` và checklist 2 máy thật `PENDING_TWO_DEVICE_RUN`).
+- [docs/09_CASE_STUDY_PORTFOLIO.md](docs/09_CASE_STUDY_PORTFOLIO.md) — Case Study kỹ thuật tổng kết 6 module phục vụ CV Android / Mobile Security Engineer.
 
 ---
 
@@ -152,7 +152,7 @@ flowchart TD
 # Kiểm tra style (Ktlint), Unit Test, cổng JaCoCo (>= 80% LINE) và build Debug APK
 .\gradlew.bat ktlintCheck :core-security:test :core-security:jacocoTestCoverageVerification testDebugUnitTest assembleDebug --no-daemon --console=plain
 
-# Đóng gói bản Release .aab bật R8/ProGuard (3.10 MB, tự ký nếu có keystore.properties hoặc biến môi trường)
+# Đóng gói bản Release .aab bật R8/ProGuard (3.67 MB ở bản v2.0.0, tự ký nếu có keystore.properties hoặc biến môi trường)
 .\gradlew.bat bundleRelease assembleRelease --no-daemon --console=plain
 ```
 

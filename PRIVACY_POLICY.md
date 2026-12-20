@@ -2,11 +2,11 @@
 
 - **Tên ứng dụng / App Name**: Offline VN Anti-Scam — Lá chắn số cho gia đình Việt
 - **Mã gói / Package Name**: `vn.antiscam.android`
-- **Phiên bản áp dụng / Applies to**: `v1.1.0` (`versionCode = 2`) — *(bản `v1.0` hoàn toàn không có quyền `INTERNET`)*
+- **Phiên bản áp dụng / Applies to**: `v2.0.0` (`versionCode = 3`) — *(kế thừa `v1.0` zero-INTERNET & `v1.1` Ed25519 rulepack sync)*
 - **Ngày hiệu lực / Effective Date**: `20/12/2026` (`2026-12-20`)
 - **Liên hệ nhà phát triển / Developer Contact**: https://github.com/trthanh2608/antiscam-android/issues
 
-> **Tóm tắt 1 câu / One-line Summary**: Bản `v1.1.0` vẫn xử lý tin nhắn, thông báo và ứng dụng **100% cục bộ trên thiết bị**; quyền `INTERNET` (tùy chọn, **mặc định TẮT**) chỉ dùng để tải **một chiều** tệp quy tắc tĩnh đã ký số **Ed25519**, **tuyệt đối không gửi bất kỳ dữ liệu cá nhân hay telemetry nào**.
+> **Tóm tắt 1 câu / One-line Summary**: Bản `v2.0.0` vẫn xử lý tin nhắn, thông báo và ứng dụng **100% cục bộ trên thiết bị**; hai tính năng mạng tùy chọn (đều **mặc định TẮT / Opt-in**) gồm tải một chiều tệp quy tắc ký số **Ed25519** và gửi tóm tắt cảnh báo **mã hóa đầu cuối AES-256-GCM** cho tối đa 3 người thân đã ghép đôi — **không bao giờ gửi nguyên văn tin nhắn riêng tư hay telemetry**.
 
 ---
 
@@ -52,10 +52,13 @@ Bản `v1.0` chỉ xin các quyền thiết yếu cho tính năng bảo vệ:
 ### 5. Quyền riêng tư của trẻ em
 Ứng dụng không thu thập dữ liệu cá nhân từ bất kỳ người dùng nào, bao gồm cả trẻ em dưới 13 tuổi.
 
-### 6. Minh bạch về lộ trình nâng cấp tương lai
-- **`v1.1` (dự kiến)**: Có thể bổ sung tùy chọn tải **một chiều** tệp quy tắc nhận diện (`rulepack.json`) đã ký số **Ed25519** để cập nhật kịch bản lừa đảo mới mà không gửi telemetry hay nội dung cá nhân.
-- **`v2.0` (dự kiến)**: Có thể bổ sung tính năng liên kết gia đình (`Family Guardian`) theo cơ chế **Opt-in** rõ ràng, chỉ chia sẻ tóm tắt mức rủi ro khi người dùng chủ động đồng ý.
-- Mọi thay đổi quyền hoặc chính sách ở phiên bản mới sẽ được cập nhật rõ ràng trong tài liệu này trước khi phát hành.
+### 6. Tính năng Liên kết Gia đình (`v2.0.0` — Opt-in, mặc định TẮT)
+- Việc ghép đôi yêu cầu **mã 6 số / QR dùng 1 lần (hết hạn sau 5 phút)** và xác nhận trực tiếp trên máy bố mẹ (tối đa **3** người thân tin cậy).
+- Mặc định **TẮT**; khi người dùng chủ động bật:
+  - Chỉ truyền **tóm tắt tối giản** (`mức rủi ro`, `điểm 0–100`, `nguồn`, `lý do ngắn <= 120 ký tự`, `thời gian`). **Không bao giờ** gửi nguyên văn tin nhắn SMS/Zalo hay danh bạ.
+  - Dữ liệu gửi qua relay HTTPS được **mã hóa đầu cuối AES-256-GCM** bằng khóa riêng chia sẻ giữa 2 thiết bị.
+  - Chế độ dự phòng SMS offline dùng **`ACTION_SENDTO` (`smsto:`)** để mở ứng dụng tin nhắn cho người dùng tự bấm gửi (không xin quyền `SEND_SMS`).
+- Người dùng có thể **Hủy liên kết 1 chạm** từng người thân hoặc **Xóa sạch dữ liệu** bất cứ lúc nào.
 
 ---
 
@@ -101,10 +104,13 @@ All detection and risk scoring execute strictly on your device:
 ### 5. Children's Privacy
 The app collects zero personal information from any user, including children under 13.
 
-### 6. Future Versions Transparency
-- **`v1.1` (planned)**: May add optional one-way downloads of **Ed25519-signed** scam rulepacks (`rulepack.json`) with zero telemetry or personal data upload.
-- **`v2.0` (planned)**: May introduce optional **Opt-in** Family Guardian alerts sharing only minimal risk summaries with explicit user consent.
-- Any permission or data-handling change in future versions will be disclosed here prior to release.
+### 6. Family Guardian (`v2.0.0` — Opt-in, OFF by default)
+- Pairing requires a **single-use 6-digit / QR token (5-minute TTL)** with physical confirmation on the parent's device (maximum **3** trusted guardians).
+- **Disabled by default**; when explicitly enabled by the user:
+  - Only a **minimal risk summary** (`riskLevel`, `score`, `sourceType`, short `reason <= 120 chars`, `timestamp`) is ever transmitted. Raw SMS/chat bodies and contacts are **never** sent.
+  - Relay payloads are **end-to-end encrypted with AES-256-GCM** using the per-pair shared secret.
+  - Offline SMS fallback opens the native SMS composer via **`ACTION_SENDTO` (`smsto:`)** so users confirm sending manually (no `SEND_SMS` permission).
+- Users can **unlink any guardian in one tap** or **Wipe All Data** at any time.
 
 ### 7. Contact
 For privacy questions or security reports, please open an issue at:

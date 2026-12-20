@@ -8,7 +8,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Planned
 - Collect feedback from 14-day Google Play Closed Testing (`>= 12` active testers on Samsung, Xiaomi, Oppo).
 - Add any newly reported real-world false-positive SMS/app samples into `ScamBenchmark60Test` and tune rule weights.
-- Populate real-device 48-hour OEM hardening measurements in [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md).
+- Populate real-device 48-hour OEM hardening & 2-device pairing measurements in [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md) and [docs/08_OWASP_MASVS_AUDIT.md](docs/08_OWASP_MASVS_AUDIT.md).
+
+---
+
+## [2.0.0] — Sprint 6 (`6.1.1`, `6.1.2`, `6.2.1`, `6.2.2`)
+
+### Added
+- **Module 4 — Family Guardian (Privacy-by-Design, Opt-in)**:
+  - `:core-security`: `FamilyPairingProtocol` (6-digit + 256-bit `SecureRandom` secret, 5-minute TTL, single-use, constant-time compare, max 3 guardians) and `FamilyAlertPayloadBuilder` (minimal metadata without raw SMS text, **AES-256-GCM** encrypt/decrypt, plain-Vietnamese SMS fallback text).
+  - `:core-data`: `FamilyGuardianEntity`, `FamilyGuardianDao`, Room `AntiScamDatabase` (`version = 4`), `familyOptInEnabled` / `familySmsFallbackEnabled` (both default OFF), and `PrivacyVaultRepository.wipeAllData()` cleanup.
+  - `:app`: `QrBitmapGenerator` (`com.google.zxing:core:3.5.3`, zero `CAMERA` permission), `FamilyAlertDispatcher` (HTTPS-only encrypted relay + offline `ACTION_SENDTO` `smsto:` fallback), and `FamilyGuardianScreen` (explicit consent card, QR/6-digit pairing, 1-tap unlink, selective `HIGH`/`CRITICAL` history sharing).
+- **Security Audit & Portfolio Case Study**:
+  - [docs/08_OWASP_MASVS_AUDIT.md](docs/08_OWASP_MASVS_AUDIT.md) — OWASP MASVS v2 self-audit with concrete file evidence, honest `v2.1` hardening backlog, and 2-device checklist (`PENDING_TWO_DEVICE_RUN`).
+  - [docs/09_CASE_STUDY_PORTFOLIO.md](docs/09_CASE_STUDY_PORTFOLIO.md) — Full 6-module engineering & cybersecurity case study.
+- **Verified `v2.0.0` Metrics**:
+  - **122 / 122** unit tests passing (`:core-security`: **89**, `:core-data`: **4**, `:app`: **29**).
+  - JaCoCo (`:core-security`): **96.91% LINE** (`1848/1907`), **92.71% INSTRUCTION**, **76.97% BRANCH**.
+  - R8 Release `.aab`: **3.67 MB** (`3,849,806` bytes, gate `< 15 MB`); unsigned `.apk`: **1.53 MB** (`1,608,618` bytes).
+
+### Changed
+- Updated [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and [README.md](README.md) for `v2.0.0` (all 6 modules complete).
+- Bumped `versionCode = 3`, `versionName = "2.0.0"`.
 
 ---
 

@@ -122,8 +122,8 @@ fun PrivacyCenterScreen(
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        text = "• Gửi dữ liệu cá nhân ra Internet: KHÔNG (v1.1 chỉ tải 1 chiều " +
-                            "bộ quy tắc ký số Ed25519 khi bạn tự bật).",
+                        text = "• Gửi dữ liệu cá nhân ra Internet: KHÔNG (tải quy tắc Ed25519 " +
+                            "và tóm tắt mã hóa AES-256-GCM cho người thân chỉ khi bạn tự bật).",
                         style = MaterialTheme.typography.bodyLarge
                     )
                 }
