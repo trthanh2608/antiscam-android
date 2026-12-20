@@ -1,8 +1,27 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
+
+val keystoreProps = Properties().apply {
+    val propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
+}
+
+val releaseStorePath = keystoreProps.getProperty("storeFile")
+    ?: System.getenv("ANTISCAM_KEYSTORE_PATH")
+val releaseStorePassword = keystoreProps.getProperty("storePassword")
+    ?: System.getenv("ANTISCAM_KEYSTORE_PASSWORD")
+val releaseKeyAlias = keystoreProps.getProperty("keyAlias")
+    ?: System.getenv("ANTISCAM_KEY_ALIAS")
+val releaseKeyPassword = keystoreProps.getProperty("keyPassword")
+    ?: System.getenv("ANTISCAM_KEY_PASSWORD")
+val hasReleaseKeystore = !releaseStorePath.isNullOrBlank() && file(releaseStorePath).exists()
 
 android {
     namespace = "vn.antiscam.android"
@@ -13,7 +32,18 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0-rc1"
+    }
+
+    if (hasReleaseKeystore) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(requireNotNull(releaseStorePath))
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -24,6 +54,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
