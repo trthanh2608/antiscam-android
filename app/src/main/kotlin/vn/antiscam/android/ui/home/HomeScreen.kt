@@ -45,6 +45,7 @@ fun HomeScreen(
     onOpenScanner: () -> Unit,
     onOpenAppGuardian: () -> Unit,
     onOpenRescue: () -> Unit,
+    onOpenScamQuiz: () -> Unit,
     onPracticeAlert: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -181,6 +182,18 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "🆘 CỨU HỘ KHẨN CẤP & CẨM NANG",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            Button(
+                onClick = onOpenScamQuiz,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+            ) {
+                Text(
+                    text = "🎓 LUYỆN NHẬN DIỆN LỪA ĐẢO (20 TÌNH HUỐNG)",
                     style = MaterialTheme.typography.labelLarge
                 )
             }

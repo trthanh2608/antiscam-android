@@ -1,0 +1,342 @@
+[
+  {
+    "id": "EDU-01",
+    "category": "POLICE_VNEID",
+    "channel": "Zalo",
+    "senderName": "Cán bộ Công an P.3",
+    "timestamp": "08:15",
+    "messageText": "Thông báo khẩn: Công dân có liên quan vụ án rửa tiền, yêu cầu giữ bí mật và tải file vneid-update.apk tại https://vneid-gov.top để xác minh trong vòng 2 giờ.",
+    "isScam": true,
+    "suspiciousHighlights": ["liên quan vụ án rửa tiền", "giữ bí mật", "vneid-update.apk"],
+    "explanationTitle": "Lừa đảo giả danh Công an & VNeID giả",
+    "clueBullets": [
+      "Công an KHÔNG bao giờ gọi/nhắn Zalo dọa liên quan án rửa tiền hay bắt giữ bí mật.",
+      "Đuôi tên miền .top là giả mạo, trang chính thức phải là .gov.vn.",
+      "File .apk cài ngoài Google Play rất dễ chứa mã độc đọc trộm OTP."
+    ],
+    "safeAction": "Chặn người gửi, giữ bình tĩnh và gọi ngay cho con cháu hoặc Công an phường nơi bạn ở."
+  },
+  {
+    "id": "EDU-02",
+    "category": "POLICE_VNEID",
+    "channel": "SMS",
+    "senderName": "VNeID-HoTro",
+    "timestamp": "09:42",
+    "messageText": "Hồ sơ định danh mức 2 của bạn bị lỗi. Vui lòng bấm https://dichvucong-vn.xyz ngay hôm nay để cập nhật và quét khuôn mặt trực tuyến.",
+    "isScam": true,
+    "suspiciousHighlights": ["https://dichvucong-vn.xyz", "ngay hôm nay", "quét khuôn mặt trực tuyến"],
+    "explanationTitle": "Giả mạo cập nhật định danh VNeID mức 2",
+    "clueBullets": [
+      "Cơ quan nhà nước không dùng đuôi .xyz để yêu cầu cập nhật VNeID.",
+      "Thúc ép làm ngay hôm nay khiến người nhận mất bình tĩnh và bấm nhầm.",
+      "Định danh mức 2 luôn làm trực tiếp tại trụ sở Công an, không qua link SMS."
+    ],
+    "safeAction": "Không bấm vào đường link. Nếu cần kiểm tra, hãy tự mở ứng dụng VNeID chính thức."
+  },
+  {
+    "id": "EDU-03",
+    "category": "POLICE_VNEID",
+    "channel": "SMS",
+    "senderName": "CONGANPHUONG",
+    "timestamp": "14:00",
+    "messageText": "Công an phường thông báo: kính mời công dân mang theo CCCD đến trụ sở UBND phường vào sáng thứ 7 từ 07:30 đến 11:00 để làm định danh VNeID mức 2 trực tiếp.",
+    "isScam": false,
+    "suspiciousHighlights": ["mang theo CCCD đến trụ sở UBND phường", "trực tiếp"],
+    "explanationTitle": "Thông báo hợp lệ mời làm việc trực tiếp",
+    "clueBullets": [
+      "Không có đường link lạ và không đòi tải tệp .apk.",
+      "Không đe dọa bắt giữ, không hỏi mã OTP hay mật khẩu ngân hàng.",
+      "Mời làm thủ tục trực tiếp tại trụ sở UBND/Công an phường."
+    ],
+    "safeAction": "Có thể liên hệ tổ trưởng dân phố để xác nhận lịch tiếp dân rồi mang CCCD đi làm trực tiếp."
+  },
+  {
+    "id": "EDU-04",
+    "category": "POLICE_VNEID",
+    "channel": "Zalo",
+    "senderName": "Viện Kiểm Sát ND",
+    "timestamp": "16:20",
+    "messageText": "Chào cô/chú, đây là chuyên án mật. Không được nói cho ai kể cả người nhà. Cô/chú chuyển khoản xác minh vào tài khoản tạm giữ để chứng minh vô tội trong 1 giờ.",
+    "isScam": true,
+    "suspiciousHighlights": ["chuyên án mật", "Không được nói cho ai", "chuyển khoản xác minh"],
+    "explanationTitle": "Chiêu trò cô lập nạn nhân & đòi chuyển tiền",
+    "clueBullets": [
+      "Bắt giữ bí mật, cấm hỏi người nhà là dấu hiệu điển hình để cô lập nạn nhân.",
+      "Cơ quan pháp luật KHÔNG có tài khoản tạm giữ yêu cầu dân chuyển tiền xác minh.",
+      "Gây áp lực thời gian 1 giờ để bạn không kịp kiểm chứng."
+    ],
+    "safeAction": "Ngắt liên lạc ngay lập tức và kể lại toàn bộ sự việc cho người thân hoặc gọi 113."
+  },
+  {
+    "id": "EDU-05",
+    "category": "UTILITY_TAX",
+    "channel": "SMS",
+    "senderName": "0981234567",
+    "timestamp": "10:05",
+    "messageText": "Điện lực EVN thông báo sẽ cắt điện nhà quý khách trong hôm nay do chưa thanh toán. Kết bạn Zalo số này để nộp gấp 780.000đ.",
+    "isScam": true,
+    "suspiciousHighlights": ["cắt điện nhà quý khách trong hôm nay", "Kết bạn Zalo số này"],
+    "explanationTitle": "Giả danh Điện lực (EVN) dọa cắt điện",
+    "clueBullets": [
+      "Tin nhắn gửi từ số di động cá nhân lạ, không phải tên thương hiệu EVN.",
+      "EVN không yêu cầu kết bạn Zalo hay chuyển tiền vào tài khoản cá nhân.",
+      "Dùng lời dọa cắt điện trong ngày để gây hoảng sợ."
+    ],
+    "safeAction": "Kiểm tra hóa đơn điện trực tiếp trên ứng dụng ngân hàng hoặc gọi tổng đài EVN chính thức."
+  },
+  {
+    "id": "EDU-06",
+    "category": "UTILITY_TAX",
+    "channel": "Zalo",
+    "senderName": "Hỗ trợ Thuế eTax",
+    "timestamp": "11:12",
+    "messageText": "Tổng cục Thuế thông báo bạn được hoàn thuế 4.250.000đ. Tải ứng dụng tại http://103.45.67.89/etax-hoanthue.apk để nhận tiền ngay.",
+    "isScam": true,
+    "suspiciousHighlights": ["hoàn thuế 4.250.000đ", "http://103.45.67.89/etax-hoanthue.apk"],
+    "explanationTitle": "Giả danh Tổng cục Thuế dụ cài file .apk",
+    "clueBullets": [
+      "Địa chỉ web là dãy số IP lạ và không có bảo mật (http://).",
+      "Dụ tải trực tiếp file .apk hoàn thuế — đây là bẫy mã độc chiếm quyền điện thoại.",
+      "Cơ quan Thuế không nhắn Zalo gửi link cài đặt ngoài Google Play."
+    ],
+    "safeAction": "Không bấm tải tệp .apk. Mọi thủ tục thuế chỉ thực hiện qua ứng dụng eTax Mobile chính thức."
+  },
+  {
+    "id": "EDU-07",
+    "category": "UTILITY_TAX",
+    "channel": "SMS",
+    "senderName": "EVNHCMC",
+    "timestamp": "07:50",
+    "messageText": "EVN HCMC thông báo hóa đơn tiền điện kỳ 11/2026 của quý khách là 645.000đ. Quý khách đã thanh toán thành công. Xem chi tiết tại https://evnhcmc.vn.",
+    "isScam": false,
+    "suspiciousHighlights": ["đã thanh toán thành công", "https://evnhcmc.vn"],
+    "explanationTitle": "Thông báo tiền điện thật từ EVN",
+    "clueBullets": [
+      "Tin nhắn chỉ báo đã thanh toán thành công, không thúc ép chuyển tiền.",
+      "Tên miền https://evnhcmc.vn là trang chính thức của Điện lực TP.HCM.",
+      "Không yêu cầu cài ứng dụng hay nhập mật khẩu/mã OTP."
+    ],
+    "safeAction": "Tin nhắn an toàn, không cần thao tác gì thêm."
+  },
+  {
+    "id": "EDU-08",
+    "category": "UTILITY_TAX",
+    "channel": "SMS",
+    "senderName": "BHXH-VN",
+    "timestamp": "15:30",
+    "messageText": "Thẻ BHYT của bạn sắp hết hạn và bị khóa quyền lợi. Bấm https://vssid-capnhat.click để cập nhật hồ sơ VssID gấp.",
+    "isScam": true,
+    "suspiciousHighlights": ["bị khóa quyền lợi", "https://vssid-capnhat.click"],
+    "explanationTitle": "Giả danh Bảo hiểm xã hội (VssID)",
+    "clueBullets": [
+      "Đuôi tên miền .click không phải của cơ quan nhà nước.",
+      "Dọa mất quyền lợi BHYT để ép bấm link lạ.",
+      "Thông tin BHXH/BHYT chính thức chỉ xem trên app VssID hoặc cổng baohiemxahoi.gov.vn."
+    ],
+    "safeAction": "Xóa tin nhắn và hỏi người thân hoặc cơ quan BHXH địa phương nếu muốn kiểm tra thẻ."
+  },
+  {
+    "id": "EDU-09",
+    "category": "BANKING_OTP",
+    "channel": "SMS",
+    "senderName": "VCB-Alert",
+    "timestamp": "13:18",
+    "messageText": "Tài khoản Vietcombank của bạn sắp bị khóa. Truy cập ngay http://vietcombank.com.vn@evil.top/login và nhập mã OTP để mở lại.",
+    "isScam": true,
+    "suspiciousHighlights": ["sắp bị khóa", "vietcombank.com.vn@evil.top", "nhập mã OTP"],
+    "explanationTitle": "Lừa đảo đánh lừa bằng ký tự @ & cướp OTP",
+    "clueBullets": [
+      "Dấu @ làm mắt người tưởng là trang vietcombank.com.vn nhưng thực chất chuyển sang evil.top.",
+      "Dùng kết nối http:// không bảo mật.",
+      "Ngân hàng KHÔNG bao giờ nhắn tin yêu cầu nhập mã OTP vào đường link."
+    ],
+    "safeAction": "Không bấm link, không nhập mật khẩu hay mã OTP. Tự mở app ngân hàng chính thức để kiểm tra."
+  },
+  {
+    "id": "EDU-10",
+    "category": "BANKING_OTP",
+    "channel": "SMS",
+    "senderName": "Vietcombank",
+    "timestamp": "10:22",
+    "messageText": "Mã OTP xác thực giao dịch của quý khách là 482910, có hiệu lực trong 2 phút. Tuyệt đối KHÔNG chia sẻ mã OTP cho bất kỳ ai kể cả nhân viên ngân hàng.",
+    "isScam": false,
+    "suspiciousHighlights": ["Tuyệt đối KHÔNG chia sẻ mã OTP"],
+    "explanationTitle": "Tin nhắn OTP thật từ ngân hàng",
+    "clueBullets": [
+      "Không chứa bất kỳ đường link nào.",
+      "Có câu cảnh báo rõ ràng không chia sẻ mã OTP cho bất kỳ ai.",
+      "Chỉ gửi khi chính bạn đang thực hiện giao dịch trên ứng dụng ngân hàng."
+    ],
+    "safeAction": "Chỉ nhập mã này nếu chính bạn đang giao dịch; nếu không phải bạn làm, hãy gọi tổng đài ngân hàng."
+  },
+  {
+    "id": "EDU-11",
+    "category": "BANKING_OTP",
+    "channel": "Zalo",
+    "senderName": "NV Hỗ Trợ Ngân Hàng",
+    "timestamp": "17:05",
+    "messageText": "Dạ bên em thấy thẻ cô đang lỗi sinh trắc học. Cô bật quyền trợ năng hoặc chia sẻ màn hình để em làm giúp ngay bây giờ ạ.",
+    "isScam": true,
+    "suspiciousHighlights": ["bật quyền trợ năng", "chia sẻ màn hình"],
+    "explanationTitle": "Bẫy chiếm quyền điều khiển màn hình ngân hàng",
+    "clueBullets": [
+      "Nhân viên ngân hàng thật KHÔNG bao giờ gọi/nhắn Zalo bảo bật quyền trợ năng.",
+      "Chia sẻ màn hình giúp kẻ gian nhìn thấy toàn bộ mật khẩu và mã OTP của bạn.",
+      "Hỗ trợ sinh trắc học luôn làm trực tiếp trong app ngân hàng hoặc tại quầy giao dịch."
+    ],
+    "safeAction": "Từ chối ngay, tắt cuộc gọi/tin nhắn và gọi số tổng đài in sau thẻ ngân hàng."
+  },
+  {
+    "id": "EDU-12",
+    "category": "BANKING_OTP",
+    "channel": "SMS",
+    "senderName": "TECHCOMBANK",
+    "timestamp": "09:00",
+    "messageText": "Techcombank: Số dư TK 1903xxxx +500.000VND lúc 09:00 ngày 18/12. Cảm ơn quý khách đã sử dụng dịch vụ.",
+    "isScam": false,
+    "suspiciousHighlights": ["Số dư TK 1903xxxx +500.000VND"],
+    "explanationTitle": "Tin nhắn biến động số dư bình thường",
+    "clueBullets": [
+      "Chỉ thông báo số tiền cộng vào tài khoản, không có đường link.",
+      "Không yêu cầu cung cấp mã OTP, mật khẩu hay gọi lại số lạ.",
+      "Không tạo áp lực thời gian gấp gáp."
+    ],
+    "safeAction": "An toàn — không cần thực hiện thao tác gì thêm."
+  },
+  {
+    "id": "EDU-13",
+    "category": "SHIPPER",
+    "channel": "Zalo",
+    "senderName": "Shipper Giao Hàng",
+    "timestamp": "11:45",
+    "messageText": "Cô ơi đơn hàng giao lỗi rồi, cô chuyển khoản trước phí giao lại 15.000đ hoặc bấm link bit.ly/3x9abc để xác nhận địa chỉ nhận lại hàng ạ.",
+    "isScam": true,
+    "suspiciousHighlights": ["chuyển khoản trước phí giao lại", "bit.ly/3x9abc"],
+    "explanationTitle": "Lừa đảo giả danh shipper thu phí giao lại",
+    "clueBullets": [
+      "Kẻ gian thường đòi chuyển trước một khoản phí nhỏ rồi gửi link rút gọn che địa chỉ thật.",
+      "Bạn không nên chuyển tiền hay bấm link lạ khi chưa kiểm tra trên app mua hàng.",
+      "Nếu lỡ báo nhầm, chúng sẽ dụ bấm link hủy gói cước để rút sạch tiền."
+    ],
+    "safeAction": "Tự mở ứng dụng mua sắm để kiểm tra đơn hàng, không chuyển khoản trước và không bấm link rút gọn."
+  },
+  {
+    "id": "EDU-14",
+    "category": "SHIPPER",
+    "channel": "SMS",
+    "senderName": "SHOPEE-VN",
+    "timestamp": "08:30",
+    "messageText": "Đơn hàng Shopee của bạn đang được giao trong hôm nay. Vui lòng để ý điện thoại khi nhân viên giao hàng gọi đến. Không cần chuyển tiền trước qua link lạ.",
+    "isScam": false,
+    "suspiciousHighlights": ["đang được giao trong hôm nay", "Không cần chuyển tiền trước qua link lạ"],
+    "explanationTitle": "Thông báo giao hàng thật an toàn",
+    "clueBullets": [
+      "Không gắn đường link rút gọn hay yêu cầu nhập thông tin cá nhân.",
+      "Nhắc rõ người nhận không chuyển tiền qua link lạ.",
+      "Phù hợp với thông báo giao hàng thông thường."
+    ],
+    "safeAction": "Kiểm tra lại đơn trên app Shopee nếu cần và chỉ thanh toán khi nhận đúng hàng."
+  },
+  {
+    "id": "EDU-15",
+    "category": "PRIZE_JOB",
+    "channel": "Zalo",
+    "senderName": "Chăm Sóc Khách Hàng",
+    "timestamp": "15:10",
+    "messageText": "Chúc mừng bạn đã trúng thưởng quà tri ân miễn phí trị giá 10 triệu đồng. Nhắn ngay qua Telegram https://t.me/nhanquavip để làm nhiệm vụ nhận quà.",
+    "isScam": true,
+    "suspiciousHighlights": ["trúng thưởng quà tri ân miễn phí", "https://t.me/nhanquavip", "làm nhiệm vụ"],
+    "explanationTitle": "Bẫy trúng thưởng & kéo sang Telegram",
+    "clueBullets": [
+      "Hứa hẹn quà miễn phí giá trị cao để kích thích lòng tham (FOMO).",
+      "Dụ chuyển sang ứng dụng Telegram khó kiểm soát để tránh bị phát hiện.",
+      "Sau đó kẻ gian sẽ bắt nạp tiền 'làm nhiệm vụ' hoặc đóng phí thuế giả."
+    ],
+    "safeAction": "Không bấm sang Telegram và không chuyển bất kỳ khoản tiền cọc nào."
+  },
+  {
+    "id": "EDU-16",
+    "category": "PRIZE_JOB",
+    "channel": "Zalo",
+    "senderName": "Tuyển Cộng Tác Viên",
+    "timestamp": "19:20",
+    "messageText": "Việc nhẹ lương cao tại nhà, chỉ cần chốt đơn nhận hoa hồng 20% hoàn tiền 100%, thu nhập 500k mỗi ngày. Không cần kinh nghiệm.",
+    "isScam": true,
+    "suspiciousHighlights": ["Việc nhẹ lương cao", "chốt đơn nhận hoa hồng", "hoàn tiền 100%"],
+    "explanationTitle": "Lừa đảo việc nhẹ lương cao / chốt đơn online",
+    "clueBullets": [
+      "Không có công việc hợp pháp nào chỉ bấm chốt đơn mà nhận hoa hồng 20% dễ dàng.",
+      "Ban đầu kẻ gian thường trả thử vài chục nghìn để lấy lòng tin.",
+      "Khi nạn nhân nạp số tiền lớn, chúng khóa tài khoản không cho rút."
+    ],
+    "safeAction": "Từ chối và chặn tài khoản tuyển dụng ngay."
+  },
+  {
+    "id": "EDU-17",
+    "category": "PRIZE_JOB",
+    "channel": "SMS",
+    "senderName": "QUANGCAO",
+    "timestamp": "10:55",
+    "messageText": "Khuyến mãi cuối tuần: Mời bạn mua sắm thực phẩm sạch tại siêu thị gần nhà giảm 10% khi thanh toán trực tiếp tại quầy thu ngân.",
+    "isScam": false,
+    "suspiciousHighlights": ["thanh toán trực tiếp tại quầy thu ngân"],
+    "explanationTitle": "Tin nhắn khuyến mãi thông thường",
+    "clueBullets": [
+      "Không chứa đường link lạ hay đòi tải ứng dụng.",
+      "Không yêu cầu làm nhiệm vụ, đặt cọc hay gửi mã OTP.",
+      "Mức giảm 10% khi mua trực tiếp tại siêu thị là hợp lý."
+    ],
+    "safeAction": "An toàn — có thể bỏ qua nếu bạn không có nhu cầu mua sắm."
+  },
+  {
+    "id": "EDU-18",
+    "category": "FAMILY",
+    "channel": "SMS",
+    "senderName": "0934567890",
+    "timestamp": "20:15",
+    "messageText": "Mẹ ơi con là Minh đây, con mới đổi số mới vì mất máy. Mẹ chuyển gấp cho con 5 triệu vào số tài khoản này để con trả viện phí, gấp lắm đừng gọi lại nhé.",
+    "isScam": true,
+    "suspiciousHighlights": ["mới đổi số mới", "chuyển gấp cho con 5 triệu", "đừng gọi lại nhé"],
+    "explanationTitle": "Giả danh người thân đổi số vay tiền gấp",
+    "clueBullets": [
+      "Kẻ gian viện cớ mất máy, đổi số để tránh bạn gọi số cũ kiểm chứng.",
+      "Thúc ép chuyển tiền viện phí gấp và dặn đừng gọi lại.",
+      "Thủ đoạn này đánh thẳng vào tình thương gia đình của người lớn tuổi."
+    ],
+    "safeAction": "Bình tĩnh bấm gọi thẳng vào SỐ ĐIỆN THOẠI CŨ của con/cháu để xác nhận trực tiếp."
+  },
+  {
+    "id": "EDU-19",
+    "category": "FAMILY",
+    "channel": "Zalo",
+    "senderName": "Cháu Họ (Nick Mới)",
+    "timestamp": "18:40",
+    "messageText": "Bà ơi cháu đang kẹt tiền bệnh viện, bà chuyển giúp cháu 3 triệu vào tài khoản bạn cháu nhé, tối cháu kể sau.",
+    "isScam": true,
+    "suspiciousHighlights": ["đang kẹt tiền bệnh viện", "chuyển giúp cháu 3 triệu", "tài khoản bạn cháu"],
+    "explanationTitle": "Giả mạo người thân nhờ chuyển tiền vào tài khoản lạ",
+    "clueBullets": [
+      "Dùng tài khoản Zalo mới giả tên người quen/con cháu.",
+      "Yêu cầu chuyển tiền vào tài khoản người thứ ba (bạn cháu).",
+      "Mập mờ không gọi điện video rõ mặt để xác nhận."
+    ],
+    "safeAction": "Không chuyển tiền. Gọi điện thoại thông thường vào số cũ hoặc hỏi bố mẹ cháu để kiểm tra."
+  },
+  {
+    "id": "EDU-20",
+    "category": "FAMILY",
+    "channel": "Zalo",
+    "senderName": "Con Gái (Nick Cũ)",
+    "timestamp": "16:05",
+    "messageText": "Mẹ ơi chiều nay 6 giờ con ghé nhà ăn cơm nhé, mẹ nhớ uống thuốc huyết áp đúng giờ nha.",
+    "isScam": false,
+    "suspiciousHighlights": ["chiều nay 6 giờ con ghé nhà ăn cơm"],
+    "explanationTitle": "Tin nhắn hỏi thăm bình thường từ người thân",
+    "clueBullets": [
+      "Gửi từ tài khoản cũ quen thuộc của con cháu.",
+      "Không hỏi vay tiền, không đòi chuyển khoản hay gửi đường link lạ.",
+      "Nội dung sinh hoạt gia đình hoàn toàn bình thường."
+    ],
+    "safeAction": "Tin nhắn an toàn."
+  }
+]

@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import vn.antiscam.android.alert.FullScreenAlertPayload
 import vn.antiscam.android.service.ProtectionForegroundService
 import vn.antiscam.android.ui.alert.FullScreenAlertActivity
+import vn.antiscam.android.ui.education.ScamQuizScreen
 import vn.antiscam.android.ui.guardian.AppGuardianScreen
 import vn.antiscam.android.ui.home.HomeScreen
 import vn.antiscam.android.ui.navigation.AppRoutes
@@ -133,6 +134,7 @@ private fun AntiScamAppRoot(
                 onOpenScanner = { navController.navigate(AppRoutes.SCANNER) },
                 onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
                 onOpenRescue = { navController.navigate(AppRoutes.RESCUE) },
+                onOpenScamQuiz = { navController.navigate(AppRoutes.SCAM_QUIZ) },
                 onPracticeAlert = {
                     val sampleIntent = Intent(app, FullScreenAlertActivity::class.java).apply {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -164,6 +166,15 @@ private fun AntiScamAppRoot(
             RescueScreen(
                 emergencyPhone = settings.emergencyPhoneNumber,
                 onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoutes.SCAM_QUIZ) {
+            ScamQuizScreen(
+                repository = container.scamEducationRepository,
+                preferencesDataStore = container.preferencesDataStore,
+                settings = settings,
                 onBack = { navController.popBackStack() }
             )
         }
