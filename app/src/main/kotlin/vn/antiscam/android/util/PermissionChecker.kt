@@ -77,4 +77,31 @@ object PermissionChecker {
         }
         context.startActivity(intent)
     }
+
+    fun openAirplaneModeSettings(context: Context) {
+        val primary = Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val fallback = Intent(Settings.ACTION_WIRELESS_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(primary) }
+            .onFailure { runCatching { context.startActivity(fallback) } }
+    }
+
+    fun openWifiSettings(context: Context) {
+        val primaryAction = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            Settings.Panel.ACTION_INTERNET_CONNECTIVITY
+        } else {
+            Settings.ACTION_WIFI_SETTINGS
+        }
+        val primary = Intent(primaryAction).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val fallback = Intent(Settings.ACTION_WIFI_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { context.startActivity(primary) }
+            .onFailure { runCatching { context.startActivity(fallback) } }
+    }
 }

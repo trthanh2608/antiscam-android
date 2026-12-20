@@ -23,6 +23,7 @@ import vn.antiscam.android.ui.guardian.AppGuardianScreen
 import vn.antiscam.android.ui.home.HomeScreen
 import vn.antiscam.android.ui.navigation.AppRoutes
 import vn.antiscam.android.ui.onboarding.OnboardingScreen
+import vn.antiscam.android.ui.rescue.RescueScreen
 import vn.antiscam.android.ui.scanner.ScannerScreen
 import vn.antiscam.android.ui.settings.PinLockScreen
 import vn.antiscam.android.ui.settings.SettingsScreen
@@ -126,6 +127,7 @@ private fun AntiScamAppRoot(
                 emergencyPhone = settings.emergencyPhoneNumber,
                 onOpenScanner = { navController.navigate(AppRoutes.SCANNER) },
                 onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
+                onOpenRescue = { navController.navigate(AppRoutes.RESCUE) },
                 onOpenSettings = {
                     if (settings.pinHash.isNotBlank()) {
                         navController.navigate(AppRoutes.SETTINGS_PIN)
@@ -133,6 +135,14 @@ private fun AntiScamAppRoot(
                         navController.navigate(AppRoutes.SETTINGS)
                     }
                 }
+            )
+        }
+
+        composable(AppRoutes.RESCUE) {
+            RescueScreen(
+                emergencyPhone = settings.emergencyPhoneNumber,
+                onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
+                onBack = { navController.popBackStack() }
             )
         }
 

@@ -33,6 +33,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import vn.antiscam.android.ui.theme.CautionOnSurface
 import vn.antiscam.android.ui.theme.CautionSurface
+import vn.antiscam.android.ui.theme.CriticalOnRed
+import vn.antiscam.android.ui.theme.CriticalRed
 import vn.antiscam.android.ui.theme.SafeOnSurface
 import vn.antiscam.android.ui.theme.SafeSurface
 import vn.antiscam.android.util.PermissionChecker
@@ -42,6 +44,7 @@ fun HomeScreen(
     emergencyPhone: String,
     onOpenScanner: () -> Unit,
     onOpenAppGuardian: () -> Unit,
+    onOpenRescue: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
     val context = LocalContext.current
@@ -161,6 +164,22 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "🛡️ KIỂM TRA ỨNG DỤNG TRÊN MÁY",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            Button(
+                onClick = onOpenRescue,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = CriticalRed,
+                    contentColor = CriticalOnRed
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+            ) {
+                Text(
+                    text = "🆘 CỨU HỘ KHẨN CẤP & CẨM NANG",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
