@@ -56,6 +56,7 @@ fun ScamQuizScreen(
     repository: ScamEducationRepository,
     preferencesDataStore: SecurityPreferencesDataStore,
     settings: SecuritySettings,
+    onOpenSafetyGuide: () -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -111,6 +112,10 @@ fun ScamQuizScreen(
                 correctCount = settings.quizCorrectIds.size,
                 bestScore = settings.quizBestScore,
                 total = total,
+                onOpenSafetyGuide = {
+                    voicePlayer.stop()
+                    onOpenSafetyGuide()
+                },
                 onRestart = {
                     voicePlayer.stop()
                     scope.launch { preferencesDataStore.resetQuizProgress() }
@@ -266,6 +271,7 @@ private fun QuizProgressCard(
     correctCount: Int,
     bestScore: Int,
     total: Int,
+    onOpenSafetyGuide: () -> Unit,
     onRestart: () -> Unit
 ) {
     val progress = if (total > 0) completedCount.toFloat() / total.toFloat() else 0f
@@ -298,6 +304,14 @@ private fun QuizProgressCard(
                 text = "Kỷ lục cao nhất: $bestScore / $total câu đúng (lưu trên máy)",
                 style = MaterialTheme.typography.bodyMedium
             )
+            OutlinedButton(
+                onClick = onOpenSafetyGuide,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Text("📖 Xem Cẩm nang mẹo an toàn")
+            }
         }
     }
 }
