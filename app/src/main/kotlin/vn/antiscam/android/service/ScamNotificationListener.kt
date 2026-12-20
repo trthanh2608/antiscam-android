@@ -14,6 +14,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import vn.antiscam.android.AntiScamApplication
 import vn.antiscam.android.MainActivity
+import vn.antiscam.android.alert.CriticalAlertLauncher
+import vn.antiscam.android.alert.FullScreenAlertPayload
 import vn.antiscam.android.util.PermissionChecker
 import vn.antiscam.core.data.local.entity.AlertHistoryEntity
 import vn.antiscam.core.security.model.RiskLevel
@@ -80,8 +82,21 @@ class ScamNotificationListener : NotificationListenerService() {
             )
         }
 
-        if (report.level == RiskLevel.HIGH || report.level == RiskLevel.CRITICAL) {
-            postHighRiskNotification(report, summaryReason)
+        when (report.level) {
+            RiskLevel.CRITICAL -> {
+                CriticalAlertLauncher.launchCriticalAlert(
+                    context = this,
+                    payload = FullScreenAlertPayload(
+                        title = "CẢNH BÁO TIN NHẮN LỪA ĐẢO",
+                        score = report.score,
+                        reasons = report.reasons,
+                        potentialImpact = report.potentialImpact,
+                        sourceType = "NOTIFICATION"
+                    )
+                )
+            }
+            RiskLevel.HIGH -> postHighRiskNotification(report, summaryReason)
+            else -> Unit
         }
     }
 

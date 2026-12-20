@@ -69,5 +69,10 @@ class ManifestComplianceTest {
             "Manifest must declare BootReceiver and PackageAddedReceiver",
             content.contains("BootReceiver") && content.contains("PackageAddedReceiver")
         )
+        assertTrue(
+            "Manifest must declare USE_FULL_SCREEN_INTENT and FullScreenAlertActivity",
+            content.contains("android.permission.USE_FULL_SCREEN_INTENT") &&
+                content.contains("FullScreenAlertActivity")
+        )
     }
 }

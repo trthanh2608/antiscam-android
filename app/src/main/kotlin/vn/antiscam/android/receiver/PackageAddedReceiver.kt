@@ -60,7 +60,8 @@ class PackageAddedReceiver : BroadcastReceiver() {
                     context = context,
                     appLabel = auditInput.appLabel,
                     report = report,
-                    isPreinstallApk = false
+                    isPreinstallApk = false,
+                    packageName = pkgName
                 )
             } finally {
                 pendingResult.finish()

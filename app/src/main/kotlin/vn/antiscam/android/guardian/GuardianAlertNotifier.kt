@@ -7,13 +7,15 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import vn.antiscam.android.AntiScamApplication
 import vn.antiscam.android.MainActivity
+import vn.antiscam.android.alert.CriticalAlertLauncher
+import vn.antiscam.android.alert.FullScreenAlertPayload
 import vn.antiscam.android.util.PermissionChecker
 import vn.antiscam.core.security.model.RiskLevel
 import vn.antiscam.core.security.model.RiskReport
 
 /**
- * Posts high-priority local notifications when a risky .apk download or newly installed
- * application is detected by Module 2. Never logs sensitive data.
+ * Posts high-priority local notifications for HIGH risky apps, and launches the full-screen
+ * red alert + Vietnamese TTS warning immediately for CRITICAL detections.
  */
 object GuardianAlertNotifier {
 
@@ -23,9 +25,31 @@ object GuardianAlertNotifier {
         context: Context,
         appLabel: String,
         report: RiskReport,
-        isPreinstallApk: Boolean
+        isPreinstallApk: Boolean,
+        packageName: String? = null
     ) {
-        if (report.level != RiskLevel.HIGH && report.level != RiskLevel.CRITICAL) return
+        if (report.level == RiskLevel.CRITICAL) {
+            val title = if (isPreinstallApk) {
+                "CẢNH BÁO TỆP CÀI ĐẶT NGUY HIỂM: $appLabel"
+            } else {
+                "CẢNH BÁO ỨNG DỤNG GIẢ MẠO: $appLabel"
+            }
+            CriticalAlertLauncher.launchCriticalAlert(
+                context = context,
+                payload = FullScreenAlertPayload(
+                    title = title,
+                    score = report.score,
+                    reasons = report.reasons,
+                    potentialImpact = report.potentialImpact,
+                    sourceType = if (isPreinstallApk) "APK_DOWNLOAD" else "PACKAGE_ADDED",
+                    targetPackageName = if (isPreinstallApk) null else packageName,
+                    isPreinstallApk = isPreinstallApk
+                )
+            )
+            return
+        }
+
+        if (report.level != RiskLevel.HIGH) return
         if (!PermissionChecker.isPostNotificationsGranted(context)) return
 
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -40,11 +64,7 @@ object GuardianAlertNotifier {
         )
 
         val subject = if (isPreinstallApk) "tệp .apk vừa tải" else "ứng dụng mới cài"
-        val title = if (report.level == RiskLevel.CRITICAL) {
-            "CẢNH BÁO NGUY HIỂM: $appLabel (${report.score}/100)"
-        } else {
-            "Cảnh báo $subject: $appLabel (${report.score}/100)"
-        }
+        val title = "Cảnh báo $subject: $appLabel (${report.score}/100)"
         val reason = report.reasons.firstOrNull()
             ?: "Phát hiện dấu hiệu ứng dụng không an toàn."
 
