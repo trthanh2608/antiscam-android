@@ -102,17 +102,34 @@ flowchart TD
 - **UI**: Jetpack Compose + Material 3 (tối ưu cho người lớn tuổi: chữ chính `>= 20sp`, hỗ trợ phóng to `1.5x`, tương phản WCAG AAA)
 - **Kiến trúc**: Clean Architecture + Offline-first (`:core-security`, `:core-data`, `:app`)
 - **Lưu trữ**: Room Database + Preferences DataStore (cục bộ trên thiết bị, tắt `allowBackup`)
-- **Bảo mật & Mật mã**: `PackageManager` (`InstallSourceInfo`, `SigningInfo` SHA-256), `PBKDF2`/`SHA-256` hash PIN cục bộ, `Ed25519` cho rulepack (`v1.1`)
-- **Kiểm thử & CI**: JUnit 5, MockK, GitHub Actions (`assembleDebug`, `testDebugUnitTest`, Ktlint/Detekt)
+- **Bảo mật & Mật mã**: `PackageManager` (`InstallSourceInfo`, `SigningInfo` SHA-256), `PBKDF2-HMAC-SHA256` hash PIN cục bộ, `Ed25519` cho rulepack (`v1.1`)
+- **Kiểm thử & CI**: JUnit 5, JUnit 4, MockK, JaCoCo (`>= 80%` line coverage gate), GitHub Actions (`ktlintCheck`, `:core-security:jacocoTestCoverageVerification`, `testDebugUnitTest`, `assembleDebug`)
 - **SDK Target**: `minSdk = 26` (Android 8.0) | `targetSdk = 35` (Android 15)
+
+### Chỉ số Kỹ thuật & Bảo mật Đã Kiểm chứng (`v1.0.0-rc1`)
+
+| Hạng mục | Chỉ số thực đo | Cổng mục tiêu | Trạng thái |
+|---|---|---|---|
+| **Unit Tests toàn dự án** | **94 / 94 PASS** (`:core-security`: 76, `:core-data`: 4, `:app`: 14) | `>= 60` (`:core-security`) | **PASS** |
+| **JaCoCo (`:core-security`)** | **98.92% LINE** (`1562/1579`), **81.98% BRANCH** (`637/777`) | `>= 80%` LINE | **PASS** |
+| **Benchmark 60 mẫu VN** | **Recall 92.5%** (`37/40`), **FP 0.0%** (`0/20`), **0.67 ms** TB | Recall `>= 90%`, FP `<= 5%` | **PASS** |
+| **Release `.aab` (R8/ProGuard)** | **3.10 MB** (`3,255,377` bytes); unsigned `.apk`: **1.31 MB** | `< 15 MB` | **PASS** |
+| **Quyền cấm trong `v1.0`** | **0** (`INTERNET`, `BIND_ACCESSIBILITY_SERVICE`, `CALL_PHONE`, `READ_SMS`) | `0` | **PASS** |
+| **Rò rỉ log trong `src/main`** | **0** lời gọi `android.util.Log` / `println(` | `0` | **PASS** |
+
+### Điểm nhấn Kỹ thuật Bảo mật (Portfolio Highlights)
+- **Tách lõi bảo mật thuần Kotlin JVM (`:core-security`)**: Kiểm thử độc lập, zero Android SDK dependency, chạy nhanh `0.67 ms`/tin nhắn và bao phủ dòng `98.92%`.
+- **Phòng thủ chiều sâu trước mã độc & giả mạo**: Đối chiếu homoglyph/punycode (`URL-03`), tổ hợp quyền Banking Trojan (`APK-08`), giả danh 23 app chính chủ VN (`IMP-01..05`) kèm hỗ trợ ghim chứng thư SHA-256 (`IMP-02`).
+- **Privacy-by-Design thực chất**: Cấm quyền `INTERNET` ngay từ Manifest và CI gate, quét thông báo SMS/Zalo trên RAM (SHA-256 cooldown 5 phút), tắt `allowBackup`, xóa trắng dữ liệu 1 chạm xác nhận bằng PIN.
 
 ---
 
 ## 6. Danh mục tài liệu dự án
 
-### Tài liệu đã hoàn thiện (Sprint 0 — Phần 0.1 & 0.2)
+### Tài liệu đã hoàn thiện (Sprint 0–4 — `v1.0.0-rc1`)
 - [PROJECT_RULES.md](PROJECT_RULES.md) — Bộ luật kỹ thuật, quy tắc bảo mật, quyền Android được phép/bị cấm, chuẩn Accessibility & quy trình Git/CI.
 - [SECURITY.md](SECURITY.md) — Chính sách báo cáo lỗ hổng bảo mật, cam kết kiến trúc và giới hạn kỹ thuật trung thực.
+- [CHANGELOG.md](CHANGELOG.md) — Nhật ký thay đổi từ Sprint 0 đến `v1.0.0-rc1`.
 - [docs/01_PRD_AND_SCOPE.md](docs/01_PRD_AND_SCOPE.md) — Đặc tả yêu cầu sản phẩm (PRD), 3 chân dung người dùng, phạm vi `v1.0 / v1.1 / v2.0` và ma trận lưu trữ dữ liệu Privacy-by-Design.
 - [docs/02_THREAT_MODEL.md](docs/02_THREAT_MODEL.md) — Mô hình đe dọa (STRIDE + Attack Tree 4 kịch bản lừa đảo VN), biên tin cậy và giới hạn kỹ thuật trung thực.
 - [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) — Kiến trúc Clean Architecture đa module (`:core-security`, `:core-data`, `:app`), luồng dữ liệu & ADR.
@@ -121,6 +138,7 @@ flowchart TD
 - [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md) — Ma trận kiểm thử tự động (94 test, JaCoCo `98.92%` line coverage), benchmark 60 mẫu, bảng test APK/Trojan và quy trình hardening 48h trên máy OEM (`PENDING_REAL_DEVICE_RUN`).
 - [PRIVACY_POLICY.md](PRIVACY_POLICY.md) — Chính sách quyền riêng tư song ngữ Việt–Anh (sẵn sàng host GitHub Pages), khớp 100% với bản `v1.0` không quyền `INTERNET`.
 - [docs/07_PLAY_STORE_COMPLIANCE.md](docs/07_PLAY_STORE_COMPLIANCE.md) — Hồ sơ nộp Google Play Closed Testing: kết quả `.aab` R8 (`3.10 MB`), Data Safety, giải trình 4 quyền nhạy cảm, kịch bản video 45s, store listing VN/EN và hướng dẫn ký keystore.
+- [docs/07B_CLOSED_TESTING_AND_LAUNCH.md](docs/07B_CLOSED_TESTING_AND_LAUNCH.md) — Nhật ký vận hành Closed Testing 14 ngày (`PENDING_CLOSED_TESTING_START`), quy trình vá `v1.0.1`, bản nháp đơn xin Production và bài viết seeding cộng đồng.
 
 ### Tài liệu ở các giai đoạn tiếp theo (Sprint 6+)
 - `docs/08_OWASP_MASVS_AUDIT.md` — Báo cáo kiểm toán bảo mật theo chuẩn OWASP MASVS *(Planned — Sprint 6)*.
@@ -129,19 +147,24 @@ flowchart TD
 
 ## 7. Build & Kiểm thử
 
-```bash
-# Build bản debug
-./gradlew assembleDebug
+```powershell
+# Kiểm tra style (Ktlint), Unit Test, cổng JaCoCo (>= 80% LINE) và build Debug APK
+.\gradlew.bat ktlintCheck :core-security:test :core-security:jacocoTestCoverageVerification testDebugUnitTest assembleDebug --no-daemon --console=plain
 
-# Chạy toàn bộ Unit Test (đặc biệt tầng :core-security)
-./gradlew :core-security:test testDebugUnitTest
+# Đóng gói bản Release .aab bật R8/ProGuard (3.10 MB, tự ký nếu có keystore.properties hoặc biến môi trường)
+.\gradlew.bat bundleRelease assembleRelease --no-daemon --console=plain
 ```
+
+> Xem hướng dẫn tạo `upload-keystore.jks` ngoài repo tại [docs/07_PLAY_STORE_COMPLIANCE.md](docs/07_PLAY_STORE_COMPLIANCE.md).
 
 ---
 
-## 8. Ảnh chụp màn hình & Demo (Placeholder)
+## 8. Ảnh chụp màn hình & Demo (`PENDING_SCREENSHOT_CAPTURE`)
 
-Phần này sẽ được cập nhật ở Sprint 1–4 với ảnh chụp màn hình thực tế và GIF minh họa:
-- Màn hình Home chữ to & Trạng thái an toàn
-- Quét tin nhắn VNeID/Công an giả mạo với giải thích 4 câu hỏi cốt lõi
-- Phát hiện tệp `.apk` sideload giả mạo chứng thư số & màn hình Cảnh báo đỏ toàn màn hình
+Ảnh chụp màn hình thực tế & GIF demo sẽ được bổ sung sau khi chạy bản dựng trên Emulator / thiết bị Android:
+- Màn hình Home chữ to & Trạng thái bảo vệ an toàn
+- Quét tin nhắn VNeID / Công an giả mạo với giải thích 4 câu hỏi cốt lõi
+- App Guardian phát hiện tệp `.apk` sideload giả mạo / tổ hợp quyền Banking Trojan
+- Màn hình Cảnh báo đỏ toàn màn hình + giọng đọc TTS tiếng Việt & giữ 3s tắt
+- Màn hình Cứu hộ 1 chạm (`ACTION_DIAL`) & Cẩm nang xử lý sự cố
+- Trung tâm Quyền riêng tư (Lịch sử cảnh báo, Whitelist/Blacklist, Xóa sạch dữ liệu)
