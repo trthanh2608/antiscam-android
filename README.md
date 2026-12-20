@@ -118,9 +118,9 @@ flowchart TD
 - [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) — Kiến trúc Clean Architecture đa module (`:core-security`, `:core-data`, `:app`), luồng dữ liệu & ADR.
 - [docs/04_DETECTION_SPEC.md](docs/04_DETECTION_SPEC.md) — Đặc tả Detection Engine với 44 dấu hiệu có trọng số, công thức điểm rủi ro `0–100`, danh bạ ứng dụng chính chủ VN (SHA-256) và chuẩn `RiskReport`.
 - [docs/05_UX_ACCESSIBILITY_GUIDE.md](docs/05_UX_ACCESSIBILITY_GUIDE.md) — Hướng dẫn thiết kế UI/UX cho người lớn tuổi (`>= 20sp`, WCAG AAA) & wireframe 6 màn hình cốt lõi.
+- [docs/06_TEST_PLAN_OEM.md](docs/06_TEST_PLAN_OEM.md) — Ma trận kiểm thử tự động (94 test, JaCoCo `98.92%` line coverage), benchmark 60 mẫu, bảng test APK/Trojan và quy trình hardening 48h trên máy OEM (`PENDING_REAL_DEVICE_RUN`).
 
 ### Tài liệu ở các giai đoạn tiếp theo (Sprint 4+)
-- `docs/06_TEST_PLAN_OEM.md` — Bộ test 60 mẫu & nhật ký kiểm thử 48h trên máy OEM *(Planned — Sprint 4)*.
 - `docs/07_PLAY_STORE_COMPLIANCE.md` & `PRIVACY_POLICY.md` — Tuân thủ chính sách Google Play & chính sách quyền riêng tư *(Planned — Sprint 4)*.
 - `docs/08_OWASP_MASVS_AUDIT.md` — Báo cáo kiểm toán bảo mật theo chuẩn OWASP MASVS *(Planned — Sprint 6)*.
 

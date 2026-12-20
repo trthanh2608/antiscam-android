@@ -48,4 +48,71 @@ class VnScenarioMatcherTest {
 
         assertTrue(scn.isEmpty())
     }
+
+    @Test
+    fun `matches utility cutoff scenario SCN-03`() {
+        val text = "Dien luc EVN thong bao cat dien trong hom nay, ket ban zalo xu ly."
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(text))
+        val psy = psyAnalyzer.analyze(text, urlResult)
+        val scn = scnMatcher.analyze(text, urlResult, psy)
+        assertTrue(scn.any { it.id == "SCN-03" })
+    }
+
+    @Test
+    fun `matches tax and social insurance impersonation SCN-04`() {
+        val text = "Tong cuc thue yeu cau hoan thue qua ung dung eTax " +
+            "https://etax-gov.top/update.apk"
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(text))
+        val psy = psyAnalyzer.analyze(text, urlResult)
+        val scn = scnMatcher.analyze(text, urlResult, psy)
+        assertTrue(scn.any { it.id == "SCN-04" })
+    }
+
+    @Test
+    fun `matches fake bank alert SCN-05 but ignores benign balance message`() {
+        val scam = "Vietcombank thong bao tai khoan bi khoa, nhap ma OTP tai https://vcb-check.xyz"
+        val scamUrl = urlAnalyzer.analyze(ScanTextRequest(scam))
+        val scamPsy = psyAnalyzer.analyze(scam, scamUrl)
+        assertTrue(scnMatcher.analyze(scam, scamUrl, scamPsy).any { it.id == "SCN-05" })
+
+        val benign = "Vietcombank: SD TK 012345 +500,000VND luc 09:00. Cam on quy khach."
+        val benignUrl = urlAnalyzer.analyze(ScanTextRequest(benign))
+        val benignPsy = psyAnalyzer.analyze(benign, benignUrl)
+        assertTrue(scnMatcher.analyze(benign, benignUrl, benignPsy).isEmpty())
+    }
+
+    @Test
+    fun `matches shipper fee trap SCN-06 but ignores normal delivery alert`() {
+        val scam = "Shipper bao don hang loi, vui long chuyen khoan truoc phi giao lai 15k."
+        val scamUrl = urlAnalyzer.analyze(ScanTextRequest(scam))
+        val scamPsy = psyAnalyzer.analyze(scam, scamUrl)
+        assertTrue(scnMatcher.analyze(scam, scamUrl, scamPsy).any { it.id == "SCN-06" })
+
+        val benign = "Don hang Shopee cua ban dang duoc giao hom nay, vui long de y dien thoai."
+        val benignUrl = urlAnalyzer.analyze(ScanTextRequest(benign))
+        val benignPsy = psyAnalyzer.analyze(benign, benignUrl)
+        assertTrue(scnMatcher.analyze(benign, benignUrl, benignPsy).isEmpty())
+    }
+
+    @Test
+    fun `matches online job and prize lure SCN-07`() {
+        val text = "Tuyen cong tac vien lam nhiem vu chot don nhan hoa hong qua telegram."
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(text))
+        val psy = psyAnalyzer.analyze(text, urlResult)
+        val scn = scnMatcher.analyze(text, urlResult, psy)
+        assertTrue(scn.any { it.id == "SCN-07" })
+    }
+
+    @Test
+    fun `matches fake relative emergency SCN-08 but ignores normal family text`() {
+        val scam = "Me oi con la Minh, con moi doi so moi, me chuyen gap cho con 5 trieu."
+        val scamUrl = urlAnalyzer.analyze(ScanTextRequest(scam))
+        val scamPsy = psyAnalyzer.analyze(scam, scamUrl)
+        assertTrue(scnMatcher.analyze(scam, scamUrl, scamPsy).any { it.id == "SCN-08" })
+
+        val benign = "Me oi chieu nay con ve an com, me mua giup con it rau nhe."
+        val benignUrl = urlAnalyzer.analyze(ScanTextRequest(benign))
+        val benignPsy = psyAnalyzer.analyze(benign, benignUrl)
+        assertTrue(scnMatcher.analyze(benign, benignUrl, benignPsy).isEmpty())
+    }
 }

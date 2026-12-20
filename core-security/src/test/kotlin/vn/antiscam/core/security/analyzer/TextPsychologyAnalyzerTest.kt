@@ -52,4 +52,57 @@ class TextPsychologyAnalyzerTest {
         assertTrue(ids.contains("PSY-06"))
         assertTrue(ids.contains("PSY-10"))
     }
+
+    @Test
+    fun `distinguishes cutoff threat PSY-03 from paid invoice notice`() {
+        val threatText = "EVN thong bao cat dien trong hom nay neu khong thanh toan."
+        val threatUrl = urlAnalyzer.analyze(ScanTextRequest(threatText))
+        assertTrue(psyAnalyzer.analyze(threatText, threatUrl).any { it.id == "PSY-03" })
+
+        val paidText = "Quy khach da thanh toan hoa don tien dien, cam on khong bi cat dien."
+        val paidUrl = urlAnalyzer.analyze(ScanTextRequest(paidText))
+        assertFalse(psyAnalyzer.analyze(paidText, paidUrl).any { it.id == "PSY-03" })
+    }
+
+    @Test
+    fun `detects secrecy demand PSY-04`() {
+        val text = "Day la chuyen an mat, dung noi cho ai va khong bao gia dinh."
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(text))
+        assertTrue(psyAnalyzer.analyze(text, urlResult).any { it.id == "PSY-04" })
+    }
+
+    @Test
+    fun `detects reward and FOMO lure PSY-08`() {
+        val text = "Chuc mung ban da trung thuong qua tri an mien phi, chot don nhan hoa hong."
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(text))
+        assertTrue(psyAnalyzer.analyze(text, urlResult).any { it.id == "PSY-08" })
+    }
+
+    @Test
+    fun `gates biometric solicitation PSY-06 by URL or action cue`() {
+        val benign = "Tu ngay 1/7 ngan hang ap dung xac thuc sinh trac hoc tai quay."
+        val benignUrl = urlAnalyzer.analyze(ScanTextRequest(benign))
+        assertFalse(psyAnalyzer.analyze(benign, benignUrl).any { it.id == "PSY-06" })
+
+        val scam = "Vao link nay de quet khuon mat cap nhat tai khoan."
+        val scamUrl = urlAnalyzer.analyze(ScanTextRequest(scam))
+        assertTrue(psyAnalyzer.analyze(scam, scamUrl).any { it.id == "PSY-06" })
+    }
+
+    @Test
+    fun `returns empty list for blank or whitespace input`() {
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest("   "))
+        assertTrue(psyAnalyzer.analyze("   \n\t  ", urlResult).isEmpty())
+    }
+
+    @Test
+    fun `suppresses legal threat and authority tone for official news articles`() {
+        val newsText = "Canh bao lua dao: can bo dieu tra gia de doa khoi to va bat giu " +
+            "https://vnexpress.net/canh-bao-moi-999.html"
+        val urlResult = urlAnalyzer.analyze(ScanTextRequest(newsText))
+        val ids = psyAnalyzer.analyze(newsText, urlResult).map { it.id }.toSet()
+
+        assertFalse(ids.contains("PSY-02"))
+        assertFalse(ids.contains("PSY-09"))
+    }
 }

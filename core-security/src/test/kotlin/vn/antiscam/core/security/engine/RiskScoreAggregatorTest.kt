@@ -83,4 +83,46 @@ class RiskScoreAggregatorTest {
         assertEquals(90, criticalReport.score)
         assertEquals(RiskLevel.CRITICAL, criticalReport.level)
     }
+
+    @Test
+    fun `maps score in CAUTION band correctly`() {
+        val signals = listOf(
+            TriggeredSignal("URL-06", SignalCategory.URL, 18, "Ten mien la"),
+            TriggeredSignal("PSY-01", SignalCategory.PSYCHOLOGY, 15, "Thuc ep gap")
+        )
+        val report = aggregator.aggregate(signals)
+        assertEquals(33, report.score)
+        assertEquals(RiskLevel.CAUTION, report.level)
+    }
+
+    @Test
+    fun `URL-12 blacklist signal enforces score at least 75`() {
+        val signals = listOf(
+            TriggeredSignal("URL-12", SignalCategory.URL, 60, "Nam trong danh sach chan")
+        )
+        val report = aggregator.aggregate(signals)
+        assertEquals(75, report.score)
+        assertEquals(RiskLevel.CRITICAL, report.level)
+    }
+
+    @Test
+    fun `APK-08 lethal combo enforces score at least 85 and CRITICAL level`() {
+        val signals = listOf(
+            TriggeredSignal("APK-08", SignalCategory.APK, 45, "To hop quyen nguy hiem")
+        )
+        val report = aggregator.aggregate(signals)
+        assertEquals(85, report.score)
+        assertEquals(RiskLevel.CRITICAL, report.level)
+    }
+
+    @Test
+    fun `APK and Impersonation synergy adds 15 bonus points`() {
+        val signals = listOf(
+            TriggeredSignal("APK-01", SignalCategory.APK, 25, "Cai ngoai Play Store"),
+            TriggeredSignal("IMP-04", SignalCategory.IMPERSONATION, 25, "Ten co quan nha nuoc")
+        )
+        val report = aggregator.aggregate(signals)
+        assertEquals(65, report.score)
+        assertEquals(RiskLevel.HIGH, report.level)
+    }
 }

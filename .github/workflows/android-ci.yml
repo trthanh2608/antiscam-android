@@ -43,8 +43,11 @@ jobs:
       - name: Run Ktlint code style check
         run: ./gradlew ktlintCheck --stacktrace
 
-      - name: Run unit tests (:core-security JUnit 5 & Android unit tests)
-        run: ./gradlew :core-security:test testDebugUnitTest --stacktrace
+      - name: Run unit tests & JaCoCo coverage gate (:core-security >= 80%)
+        run: >
+          ./gradlew :core-security:test
+          :core-security:jacocoTestCoverageVerification
+          testDebugUnitTest --stacktrace
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace

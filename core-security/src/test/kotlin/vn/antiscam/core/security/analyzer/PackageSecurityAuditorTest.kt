@@ -122,4 +122,90 @@ class PackageSecurityAuditorTest {
         )
         assertEquals(RiskLevel.SAFE, auditor.audit(trustedSideload).level)
     }
+
+    @Test
+    fun `flags overlay permission APK-04 on sideloaded app`() {
+        val input = PackageAuditInput(
+            packageName = "com.example.floating",
+            appLabel = "Screen Tool",
+            installSourceCategory = InstallSourceCategory.SIDELOAD_UNKNOWN,
+            requestedPermissions = setOf(PackageSecurityAuditor.PERM_SYSTEM_ALERT_WINDOW)
+        )
+        val ids = auditor.audit(input).triggeredSignalIds
+        assertTrue(ids.contains("APK-01"))
+        assertTrue(ids.contains("APK-04"))
+    }
+
+    @Test
+    fun `flags READ_SMS APK-05 on non-exempt apps but exempts default SMS clients`() {
+        val nonExempt = PackageAuditInput(
+            packageName = "com.example.reader",
+            appLabel = "Note Reader",
+            installSourceCategory = InstallSourceCategory.PLAY_STORE,
+            requestedPermissions = setOf(PackageSecurityAuditor.PERM_READ_SMS)
+        )
+        assertTrue(auditor.audit(nonExempt).triggeredSignalIds.contains("APK-05"))
+
+        val exempt = nonExempt.copy(packageName = "com.google.android.apps.messaging")
+        assertTrue("APK-05" !in auditor.audit(exempt).triggeredSignalIds)
+    }
+
+    @Test
+    fun `flags REQUEST_INSTALL_PACKAGES APK-06 only outside trusted stores`() {
+        val sideloaded = PackageAuditInput(
+            packageName = "com.example.dropper",
+            appLabel = "Helper",
+            installSourceCategory = InstallSourceCategory.SIDELOAD_UNKNOWN,
+            requestedPermissions = setOf(PackageSecurityAuditor.PERM_REQUEST_INSTALL_PACKAGES)
+        )
+        assertTrue(auditor.audit(sideloaded).triggeredSignalIds.contains("APK-06"))
+
+        val playStore = sideloaded.copy(installSourceCategory = InstallSourceCategory.PLAY_STORE)
+        assertTrue("APK-06" !in auditor.audit(playStore).triggeredSignalIds)
+    }
+
+    @Test
+    fun `flags device admin APK-07 on non-system app`() {
+        val input = PackageAuditInput(
+            packageName = "com.example.locker",
+            appLabel = "Locker",
+            installSourceCategory = InstallSourceCategory.PLAY_STORE,
+            hasDeviceAdminReceiver = true
+        )
+        assertTrue(auditor.audit(input).triggeredSignalIds.contains("APK-07"))
+    }
+
+    @Test
+    fun `flags APK-09 for obfuscated package name and debuggable flag`() {
+        val obfuscated = PackageAuditInput(
+            packageName = "com.qwrtpsdfghjklzxc",
+            appLabel = "Tool",
+            installSourceCategory = InstallSourceCategory.PLAY_STORE
+        )
+        assertTrue(auditor.audit(obfuscated).triggeredSignalIds.contains("APK-09"))
+
+        val debuggable = PackageAuditInput(
+            packageName = "com.example.normal",
+            appLabel = "Tool",
+            installSourceCategory = InstallSourceCategory.PLAY_STORE,
+            isDebuggable = true
+        )
+        assertTrue(auditor.audit(debuggable).triggeredSignalIds.contains("APK-09"))
+    }
+
+    @Test
+    fun `InstallSourceClassifier handles additional OEM stores and system flag`() {
+        assertEquals(
+            InstallSourceCategory.OEM_APP_STORE,
+            InstallSourceClassifier.classify("com.xiaomi.market")
+        )
+        assertEquals(
+            InstallSourceCategory.OEM_APP_STORE,
+            InstallSourceClassifier.classify("com.heytap.market")
+        )
+        assertEquals(
+            InstallSourceCategory.SYSTEM_APP,
+            InstallSourceClassifier.classify("com.example.unknown", isSystemApp = true)
+        )
+    }
 }

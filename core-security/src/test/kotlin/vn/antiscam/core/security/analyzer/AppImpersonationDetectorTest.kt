@@ -131,4 +131,65 @@ class AppImpersonationDetectorTest {
         )
         assertEquals(RiskLevel.SAFE, defaultAuditor.audit(benignApp).level)
     }
+
+    @Test
+    fun `flags fake bank display name with wrong package as IMP-01`() {
+        val fakeBank = PackageAuditInput(
+            packageName = "com.evil.wallet",
+            appLabel = "Vietcombank Digibank",
+            installSourceCategory = InstallSourceCategory.SIDELOAD_BROWSER_OR_CHAT
+        )
+        val signals = AppImpersonationDetector(defaultRegistry).detect(fakeBank)
+        assertTrue(signals.any { it.id == "IMP-01" })
+    }
+
+    @Test
+    fun `flags lookalike package name without matching display name as IMP-03`() {
+        val lookalike = PackageAuditInput(
+            packageName = "com.vneid.helper",
+            appLabel = "Tien ich moi",
+            installSourceCategory = InstallSourceCategory.SIDELOAD_UNKNOWN
+        )
+        val signals = AppImpersonationDetector(defaultRegistry).detect(lookalike)
+        assertTrue(signals.any { it.id == "IMP-03" })
+    }
+
+    @Test
+    fun `does not flag IMP-05 for preinstall apk with verified pinned SHA-256`() {
+        val validDigest = "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:" +
+            "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99"
+        val pinnedRegistry = OfficialVnAppsRegistry(
+            entries = listOf(
+                OfficialVnAppEntry(
+                    id = "vneid",
+                    appName = "VNeID",
+                    aliases = listOf("VNeID"),
+                    officialPackageName = "com.vnid",
+                    sha256CertDigests = setOf(validDigest),
+                    category = OfficialAppCategory.GOVERNMENT
+                )
+            )
+        )
+        val detector = AppImpersonationDetector(pinnedRegistry)
+        val verifiedApk = PackageAuditInput(
+            packageName = "com.vnid",
+            appLabel = "VNeID",
+            installSourceCategory = InstallSourceCategory.SIDELOAD_UNKNOWN,
+            isPreinstallApkArchive = true,
+            signingSha256Digests = setOf(OfficialVnAppsRegistry.normalizeSha256(validDigest))
+        )
+        val signals = detector.detect(verifiedApk)
+        assertTrue(signals.none { it.id == "IMP-05" || it.id == "IMP-02" })
+    }
+
+    @Test
+    fun `skips impersonation checks for system apps`() {
+        val systemApp = PackageAuditInput(
+            packageName = "com.fake.vneid",
+            appLabel = "VNeID",
+            installSourceCategory = InstallSourceCategory.SYSTEM_APP,
+            isSystemApp = true
+        )
+        assertTrue(AppImpersonationDetector(defaultRegistry).detect(systemApp).isEmpty())
+    }
 }

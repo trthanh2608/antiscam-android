@@ -92,4 +92,70 @@ class UrlAnalyzerTest {
         assertTrue(result.extractedUrls.isEmpty())
         assertTrue(result.signals.isEmpty())
     }
+
+    @Test
+    fun `detects deep subdomain chain as URL-09`() {
+        val result = analyzer.analyze(
+            ScanTextRequest("Mo link https://a.b.c.d.evil.com/verify de cap nhat")
+        )
+
+        assertTrue(result.signals.any { it.id == "URL-09" })
+    }
+
+    @Test
+    fun `gates messaging redirect URL-11 by threat or offer context`() {
+        val benign = analyzer.analyze(
+            ScanTextRequest("Nhan tin hoi tham nha tai https://zalo.me/0909123456")
+        )
+        assertFalse(benign.signals.any { it.id == "URL-11" })
+
+        val lure = analyzer.analyze(
+            ScanTextRequest("Nhan viec nhe hoa hong cao tai https://t.me/nhiemvu99")
+        )
+        assertTrue(lure.signals.any { it.id == "URL-11" })
+    }
+
+    @Test
+    fun `excludes private LAN IP addresses from URL-05`() {
+        val privateIps = analyzer.analyze(
+            ScanTextRequest("Router http://192.168.1.1 va may local http://10.0.0.5")
+        )
+        assertFalse(privateIps.signals.any { it.id == "URL-05" })
+    }
+
+    @Test
+    fun `user whitelist overrides suspicious flags for trusted custom domain`() {
+        val result = analyzer.analyze(
+            ScanTextRequest(
+                text = "Truy cap trang noi bo https://noibo-congty.top/login",
+                userWhitelistedDomains = setOf("noibo-congty.top")
+            )
+        )
+
+        assertTrue(result.signals.isEmpty())
+        assertTrue(result.isAllUrlsWhitelisted)
+    }
+
+    @Test
+    fun `triggers URL-08 only for http URLs with sensitive paths`() {
+        val plainHttp = analyzer.analyze(
+            ScanTextRequest("Doc bai viet tai http://example.org/gioi-thieu")
+        )
+        assertFalse(plainHttp.signals.any { it.id == "URL-08" })
+
+        val sensitiveHttp = analyzer.analyze(
+            ScanTextRequest("Dang nhap tai http://example.org/login")
+        )
+        assertTrue(sensitiveHttp.signals.any { it.id == "URL-08" })
+    }
+
+    @Test
+    fun `detects high-risk TLD without brand keyword as URL-06`() {
+        val result = analyzer.analyze(
+            ScanTextRequest("Xem chi tiet tai https://thongbao-moi.icu/check")
+        )
+
+        assertTrue(result.signals.any { it.id == "URL-06" })
+        assertFalse(result.signals.any { it.id == "URL-01" })
+    }
 }
