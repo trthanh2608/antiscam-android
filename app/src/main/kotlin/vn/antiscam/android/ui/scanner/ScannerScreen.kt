@@ -42,6 +42,7 @@ import vn.antiscam.android.ui.theme.SafeSurface
 import vn.antiscam.android.util.PermissionChecker
 import vn.antiscam.core.data.local.dao.AlertHistoryDao
 import vn.antiscam.core.data.local.entity.AlertHistoryEntity
+import vn.antiscam.core.data.repository.PrivacyVaultRepository
 import vn.antiscam.core.security.engine.ScamDetectionEngine
 import vn.antiscam.core.security.model.RiskLevel
 import vn.antiscam.core.security.model.RiskReport
@@ -52,6 +53,7 @@ import vn.antiscam.core.security.util.TextNormalizer
 fun ScannerScreen(
     detectionEngine: ScamDetectionEngine,
     alertHistoryDao: AlertHistoryDao,
+    privacyVaultRepository: PrivacyVaultRepository,
     emergencyPhone: String,
     initialSharedText: String?,
     onConsumeSharedText: () -> Unit,
@@ -67,10 +69,18 @@ fun ScannerScreen(
     fun runScan(rawText: String, sourceType: String) {
         val clamped = TextNormalizer.clampInput(rawText.trim())
         if (clamped.isBlank()) return
-        val report = detectionEngine.analyzeText(ScanTextRequest(text = clamped))
-        currentReport = report
-        if (report.level != RiskLevel.SAFE) {
-            scope.launch {
+        scope.launch {
+            val blacklist = privacyVaultRepository.getBlacklistedEntries()
+            val whitelist = privacyVaultRepository.getWhitelistedDomains()
+            val report = detectionEngine.analyzeText(
+                ScanTextRequest(
+                    text = clamped,
+                    userWhitelistedDomains = whitelist,
+                    userBlacklistedEntries = blacklist
+                )
+            )
+            currentReport = report
+            if (report.level != RiskLevel.SAFE) {
                 alertHistoryDao.insert(
                     AlertHistoryEntity(
                         sourceType = sourceType,

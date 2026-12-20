@@ -5,6 +5,7 @@ import vn.antiscam.android.guardian.ApkScanDebouncer
 import vn.antiscam.android.service.NotificationCooldownTracker
 import vn.antiscam.core.data.local.AntiScamDatabase
 import vn.antiscam.core.data.preferences.SecurityPreferencesDataStore
+import vn.antiscam.core.data.repository.PrivacyVaultRepository
 import vn.antiscam.core.security.analyzer.PackageSecurityAuditor
 import vn.antiscam.core.security.engine.ScamDetectionEngine
 
@@ -17,8 +18,17 @@ class AppContainer(context: Context) {
     val database: AntiScamDatabase by lazy { AntiScamDatabase.create(appContext) }
     val alertHistoryDao by lazy { database.alertHistoryDao() }
     val trustedAppDao by lazy { database.trustedAppDao() }
+    val customRuleDao by lazy { database.customRuleDao() }
     val preferencesDataStore: SecurityPreferencesDataStore by lazy {
         SecurityPreferencesDataStore(appContext)
+    }
+    val privacyVaultRepository: PrivacyVaultRepository by lazy {
+        PrivacyVaultRepository(
+            alertHistoryDao = alertHistoryDao,
+            trustedAppDao = trustedAppDao,
+            customRuleDao = customRuleDao,
+            preferencesDataStore = preferencesDataStore
+        )
     }
     val scamDetectionEngine: ScamDetectionEngine by lazy { ScamDetectionEngine() }
     val packageSecurityAuditor: PackageSecurityAuditor by lazy { PackageSecurityAuditor() }

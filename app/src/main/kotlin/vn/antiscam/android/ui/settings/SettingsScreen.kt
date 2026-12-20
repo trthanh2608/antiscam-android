@@ -29,6 +29,9 @@ import vn.antiscam.core.data.preferences.SecuritySettings
 fun SettingsScreen(
     settings: SecuritySettings,
     alertHistoryDao: AlertHistoryDao,
+    onOpenAlertHistory: () -> Unit,
+    onOpenTrustRules: () -> Unit,
+    onOpenPrivacyCenter: () -> Unit,
     onReopenOnboarding: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -84,6 +87,36 @@ fun SettingsScreen(
             }
 
             Button(
+                onClick = onOpenAlertHistory,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text("📜 LỊCH SỬ CẢNH BÁO", style = MaterialTheme.typography.labelLarge)
+            }
+
+            Button(
+                onClick = onOpenTrustRules,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text("🛡️ DANH SÁCH CHẶN / TIN CẬY", style = MaterialTheme.typography.labelLarge)
+            }
+
+            Button(
+                onClick = onOpenPrivacyCenter,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text(
+                    text = "🔐 QUYỀN RIÊNG TƯ & XÓA DỮ LIỆU",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            OutlinedButton(
                 onClick = { PermissionChecker.openNotificationListenerSettings(context) },
                 modifier = Modifier
                     .fillMaxWidth()

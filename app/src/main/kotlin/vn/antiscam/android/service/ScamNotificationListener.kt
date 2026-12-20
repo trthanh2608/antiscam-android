@@ -57,19 +57,27 @@ class ScamNotificationListener : NotificationListenerService() {
             return
         }
 
-        val report = container.scamDetectionEngine.analyzeText(
-            ScanTextRequest(text = combinedText, sender = title.ifBlank { null })
-        )
-
-        // RAM-only guarantee: SAFE notifications are never saved to disk or logged.
-        if (report.level == RiskLevel.SAFE) {
-            return
-        }
-
-        val summaryReason = report.reasons.firstOrNull()
-            ?: "Phát hiện nội dung có dấu hiệu lừa đảo."
-
         serviceScope.launch {
+            val blacklist = container.privacyVaultRepository.getBlacklistedEntries()
+            val whitelist = container.privacyVaultRepository.getWhitelistedDomains()
+
+            val report = container.scamDetectionEngine.analyzeText(
+                ScanTextRequest(
+                    text = combinedText,
+                    sender = title.ifBlank { null },
+                    userWhitelistedDomains = whitelist,
+                    userBlacklistedEntries = blacklist
+                )
+            )
+
+            // RAM-only guarantee: SAFE notifications are never saved to disk or logged.
+            if (report.level == RiskLevel.SAFE) {
+                return@launch
+            }
+
+            val summaryReason = report.reasons.firstOrNull()
+                ?: "Phát hiện nội dung có dấu hiệu lừa đảo."
+
             container.alertHistoryDao.insert(
                 AlertHistoryEntity(
                     sourceType = "NOTIFICATION",
@@ -80,23 +88,23 @@ class ScamNotificationListener : NotificationListenerService() {
                     createdAtEpochMs = System.currentTimeMillis()
                 )
             )
-        }
 
-        when (report.level) {
-            RiskLevel.CRITICAL -> {
-                CriticalAlertLauncher.launchCriticalAlert(
-                    context = this,
-                    payload = FullScreenAlertPayload(
-                        title = "CẢNH BÁO TIN NHẮN LỪA ĐẢO",
-                        score = report.score,
-                        reasons = report.reasons,
-                        potentialImpact = report.potentialImpact,
-                        sourceType = "NOTIFICATION"
+            when (report.level) {
+                RiskLevel.CRITICAL -> {
+                    CriticalAlertLauncher.launchCriticalAlert(
+                        context = this@ScamNotificationListener,
+                        payload = FullScreenAlertPayload(
+                            title = "CẢNH BÁO TIN NHẮN LỪA ĐẢO",
+                            score = report.score,
+                            reasons = report.reasons,
+                            potentialImpact = report.potentialImpact,
+                            sourceType = "NOTIFICATION"
+                        )
                     )
-                )
+                }
+                RiskLevel.HIGH -> postHighRiskNotification(report, summaryReason)
+                else -> Unit
             }
-            RiskLevel.HIGH -> postHighRiskNotification(report, summaryReason)
-            else -> Unit
         }
     }
 

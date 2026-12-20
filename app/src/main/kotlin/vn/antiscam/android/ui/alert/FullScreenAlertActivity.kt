@@ -1,5 +1,6 @@
 package vn.antiscam.android.ui.alert
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -62,32 +63,28 @@ import vn.antiscam.android.util.PermissionChecker
 class FullScreenAlertActivity : ComponentActivity() {
 
     private var voicePlayer: VoiceAlertPlayer? = null
+    private var activePayload by mutableStateOf<FullScreenAlertPayload?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableShowOverLockScreen()
 
         val payload = FullScreenAlertPayload.fromIntent(intent)
+        activePayload = payload
         val app = application as AntiScamApplication
-        val speechText = AlertSpeechBuilder.buildSpeechText(
-            score = payload.score,
-            reasons = payload.reasons,
-            potentialImpact = payload.potentialImpact,
-            isPreinstallApk = payload.isPreinstallApk
-        )
-
         val player = VoiceAlertPlayer(this)
         voicePlayer = player
-        player.speak(speechText)
+        speakPayload(payload)
 
         setContent {
             AntiScamTheme {
                 val settings by app.container.preferencesDataStore.settingsFlow
                     .collectAsState(initial = null)
                 val emergencyPhone = settings?.emergencyPhoneNumber.orEmpty()
+                val displayedPayload = activePayload ?: payload
 
                 FullScreenAlertContent(
-                    payload = payload,
+                    payload = displayedPayload,
                     emergencyPhone = emergencyPhone,
                     onStopSpeech = { voicePlayer?.stop() },
                     onCallFamily = {
@@ -105,6 +102,24 @@ class FullScreenAlertActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val payload = FullScreenAlertPayload.fromIntent(intent)
+        activePayload = payload
+        speakPayload(payload)
+    }
+
+    private fun speakPayload(payload: FullScreenAlertPayload) {
+        val speechText = AlertSpeechBuilder.buildSpeechText(
+            score = payload.score,
+            reasons = payload.reasons,
+            potentialImpact = payload.potentialImpact,
+            isPreinstallApk = payload.isPreinstallApk
+        )
+        voicePlayer?.speak(speechText)
     }
 
     override fun onDestroy() {

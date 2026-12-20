@@ -8,4 +8,7 @@ object AppRoutes {
     const val RESCUE = "rescue"
     const val SETTINGS_PIN = "settings_pin"
     const val SETTINGS = "settings"
+    const val ALERT_HISTORY = "alert_history"
+    const val TRUST_RULES = "trust_rules"
+    const val PRIVACY_CENTER = "privacy_center"
 }

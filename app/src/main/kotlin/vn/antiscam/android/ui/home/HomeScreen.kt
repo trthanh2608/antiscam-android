@@ -45,6 +45,7 @@ fun HomeScreen(
     onOpenScanner: () -> Unit,
     onOpenAppGuardian: () -> Unit,
     onOpenRescue: () -> Unit,
+    onPracticeAlert: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
     val context = LocalContext.current
@@ -180,6 +181,18 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "🆘 CỨU HỘ KHẨN CẤP & CẨM NANG",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            OutlinedButton(
+                onClick = onPracticeAlert,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+            ) {
+                Text(
+                    text = "🔊 TẬP DƯỢT CẢNH BÁO ĐỂ LÀM QUEN",
                     style = MaterialTheme.typography.labelLarge
                 )
             }

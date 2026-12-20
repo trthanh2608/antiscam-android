@@ -18,11 +18,16 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import vn.antiscam.android.alert.FullScreenAlertPayload
 import vn.antiscam.android.service.ProtectionForegroundService
+import vn.antiscam.android.ui.alert.FullScreenAlertActivity
 import vn.antiscam.android.ui.guardian.AppGuardianScreen
 import vn.antiscam.android.ui.home.HomeScreen
 import vn.antiscam.android.ui.navigation.AppRoutes
 import vn.antiscam.android.ui.onboarding.OnboardingScreen
+import vn.antiscam.android.ui.privacy.AlertHistoryScreen
+import vn.antiscam.android.ui.privacy.PrivacyCenterScreen
+import vn.antiscam.android.ui.privacy.TrustRulesScreen
 import vn.antiscam.android.ui.rescue.RescueScreen
 import vn.antiscam.android.ui.scanner.ScannerScreen
 import vn.antiscam.android.ui.settings.PinLockScreen
@@ -128,6 +133,23 @@ private fun AntiScamAppRoot(
                 onOpenScanner = { navController.navigate(AppRoutes.SCANNER) },
                 onOpenAppGuardian = { navController.navigate(AppRoutes.APP_GUARDIAN) },
                 onOpenRescue = { navController.navigate(AppRoutes.RESCUE) },
+                onPracticeAlert = {
+                    val sampleIntent = Intent(app, FullScreenAlertActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        FullScreenAlertPayload(
+                            title = "TẬP DƯỢT CẢNH BÁO (MẪU THỬ)",
+                            score = 92,
+                            reasons = listOf(
+                                "Đây là màn hình tập dượt để bố mẹ làm quen.",
+                                "Khi gặp cảnh báo thật, hãy bình tĩnh bấm Gọi người thân."
+                            ),
+                            potentialImpact = "Kẻ gian thật sẽ cố dọa nạt để bạn vội bấm cài đặt " +
+                                "hoặc đọc mã OTP.",
+                            sourceType = "PRACTICE"
+                        ).putIntoIntent(this)
+                    }
+                    app.startActivity(sampleIntent)
+                },
                 onOpenSettings = {
                     if (settings.pinHash.isNotBlank()) {
                         navController.navigate(AppRoutes.SETTINGS_PIN)
@@ -158,6 +180,7 @@ private fun AntiScamAppRoot(
             ScannerScreen(
                 detectionEngine = container.scamDetectionEngine,
                 alertHistoryDao = container.alertHistoryDao,
+                privacyVaultRepository = container.privacyVaultRepository,
                 emergencyPhone = settings.emergencyPhoneNumber,
                 initialSharedText = pendingSharedText,
                 onConsumeSharedText = onConsumeSharedText,
@@ -186,9 +209,39 @@ private fun AntiScamAppRoot(
             SettingsScreen(
                 settings = settings,
                 alertHistoryDao = container.alertHistoryDao,
+                onOpenAlertHistory = { navController.navigate(AppRoutes.ALERT_HISTORY) },
+                onOpenTrustRules = { navController.navigate(AppRoutes.TRUST_RULES) },
+                onOpenPrivacyCenter = { navController.navigate(AppRoutes.PRIVACY_CENTER) },
                 onReopenOnboarding = {
                     navController.navigate(AppRoutes.ONBOARDING) {
                         popUpTo(AppRoutes.HOME) { inclusive = false }
+                    }
+                },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoutes.ALERT_HISTORY) {
+            AlertHistoryScreen(
+                repository = container.privacyVaultRepository,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoutes.TRUST_RULES) {
+            TrustRulesScreen(
+                repository = container.privacyVaultRepository,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoutes.PRIVACY_CENTER) {
+            PrivacyCenterScreen(
+                settings = settings,
+                repository = container.privacyVaultRepository,
+                onDataWiped = {
+                    navController.navigate(AppRoutes.ONBOARDING) {
+                        popUpTo(0) { inclusive = true }
                     }
                 },
                 onBack = { navController.popBackStack() }
